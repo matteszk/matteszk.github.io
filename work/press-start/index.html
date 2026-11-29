@@ -107,7 +107,7 @@
     <a class="back" href="/work/#projects">← Selected work</a>
     <div class="intro">
       <h1>Press Start</h1>
-      <p class="lead">The 3D title screen on the front of this site. A black goat roams a Carpathian landscape in an attract-mode loop, and when you press start, the camera glides to a notice board in the world that holds my essential links.</p>
+      <p class="lead">The 3D title screen on the front of this site. A black goat roams a Carpathian landscape in an attract-mode loop until you press start, which takes you into the portfolio.</p>
       <dl class="facts">
         <div><dt>Type</dt><dd>Personal project</dd></div>
         <div><dt>My role</dt><dd>Concept, art direction</dd></div>
@@ -131,7 +131,7 @@
   <div class="wrap narrow">
     <section aria-labelledby="h-idea">
       <h2 id="h-idea">The idea</h2>
-      <p>This was my first project after a break from work, and I wanted the front door of my portfolio to feel like turning on an old console: a looping film that plays until you press start. The look comes from the attract screens of late-90s 3D games, with soft, low-contrast textures, fog, and a light CRT overlay.</p>
+      <p>This was my first project after a break from work, and I wanted the front door of my portfolio to feel like turning on an old console: a looping film that plays until you press start. The look comes from the attract screens of late-90s 3D games, with soft, low-contrast textures and fog.</p>
     </section>
 
     <section aria-labelledby="h-ai">
@@ -141,16 +141,6 @@
       <p class="note">My job was the vision and the feedback loop: deciding what each shot should feel like, and pushing until it did.</p>
       <p>It's both frustrating and refreshing to be in the director's chair! Every model, texture and sound is generated in code at runtime, so there are no image, model or audio files to lean on. Everything on screen had to be described, generated, looked at, and revised.</p>
       <p>The surprise was how much I enjoy the other half: reverse-engineering what the AI wrote, figuring out how a shot or a sound actually works, and learning from code I didn't type.</p>
-    </section>
-
-    <section aria-labelledby="h-board">
-      <h2 id="h-board">A menu inside the world</h2>
-      <p>Press start and the camera glides to a rustic notice board. The board is part of the 3D scene, not an overlay. Its notes are real links, positioned every frame over the 3D note meshes, so they work with a mouse, touch and keyboard.</p>
-      <figure>
-        <img src="notice-board.jpg" alt="A wooden notice board in the 3D landscape with pinned notes for LinkedIn, GitHub and Email me, and a Portfolio sign" width="1440" height="810" loading="lazy">
-        <figcaption>The notice board, with the goat in the foreground.</figcaption>
-      </figure>
-      <p>The board camera is responsive too. Its distance is worked out from the field of view and the window's shape, so the board and the goat stay framed on any screen.</p>
     </section>
 
     <section aria-labelledby="h-details">
@@ -166,9 +156,9 @@
       <h2 id="h-a11y">Not everyone wants a film</h2>
       <p>A 3D intro is fun, but it shouldn't get in the way of anyone who just wants the portfolio:</p>
       <ul>
-        <li>A <b>Skip intro</b> link goes straight to this plain HTML portfolio.</li>
+        <li><b>Press start</b> goes straight to this plain HTML portfolio, with no menu in between.</li>
         <li>Visitors with <b>reduced motion</b> turned on are sent to the portfolio automatically.</li>
-        <li>Every note and button works from the <b>keyboard</b>, with a visible gold focus outline. Enter presses start, and Escape goes back.</li>
+        <li>The intro works from the <b>keyboard</b>, with a visible gold focus outline, and Enter presses start.</li>
         <li>If <b>WebGL</b> isn't available, a plain fallback page shows the same links.</li>
       </ul>
       <div class="next" style="margin-top:26px">
