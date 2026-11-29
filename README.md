@@ -2,7 +2,7 @@
 
 The portfolio homepage of **Matthew Szklarz**, WordPress and frontend developer.
 
-It's an interactive 3D title screen in the style of a certain late-90s console game. A black mountain goat gallops, prances, grazes and naps through a Carpathian landscape while the camera cuts between shots, like an attract-mode intro. Press **Start** and the camera glides to a rustic notice board in the world, where pinned notes link to my LinkedIn, GitHub and email.
+It's an interactive 3D title screen in the style of a certain late-90s console game. A black mountain goat gallops, prances, grazes and naps through a Carpathian landscape while the camera cuts between shots, like an attract-mode intro. Press **Start** to go to the portfolio, with case studies and links to my LinkedIn, GitHub and email.
 
 **Live:** https://matteszk.github.io
 
@@ -13,9 +13,8 @@ It's an interactive 3D title screen in the style of a certain late-90s console g
 - **Single static file.** One `index.html` with no build step, no framework and no backend.
 - **Procedural everything.** Every model, texture and sound is generated in code at runtime. There are no image, model or audio assets.
 - **Cinematic attract loop.** Six camera shots cut together with fades: a moonlit ridge, an overhead sweep, a village, an apple orchard, a mountain valley, and a castle with bats.
-- **An in-world menu.** The notice board is part of the 3D scene, not an overlay. Its notes are real links, positioned every frame over the 3D note meshes so they work with a mouse, touch and keyboard.
 - **Spatial audio.** Hoofbeats are synthesized per footfall and panned by where the goat is on screen. There's also chewing and snoring, plus an original flute-and-cimbalom score.
-- **Retro rendering.** Smooth shading, soft low-contrast textures, a blob shadow under the goat, fog and a light CRT overlay, all tuned to evoke N64-era graphics.
+- **Retro rendering.** Smooth shading, soft low-contrast textures, a blob shadow under the goat and fog, all tuned to evoke N64-era graphics.
 
 ## Features in detail
 
@@ -43,7 +42,6 @@ It's an interactive 3D title screen in the style of a certain late-90s console g
 - Grain and fur textures are generated on canvases and softened toward their mean color for a low-contrast, painted look.
 - A final pass gives every remaining material a texture, so nothing renders flat.
 - Each goat run is precomputed as a line segment. Any scattered prop close to one is removed at load, so the goat never clips through trees, rocks or houses.
-- The board camera is responsive. Its distance is computed from the field of view and the window's aspect ratio, so the board and goat stay framed on any screen.
 
 ### Audio (Web Audio API)
 
@@ -55,18 +53,16 @@ It's an interactive 3D title screen in the style of a certain late-90s console g
 
 ### Accessibility and resilience
 
-- Every note, button and control can be reached with the keyboard, with a visible gold focus outline.
-- Enter presses Start, and Escape or Backspace goes back to the film.
+- Every button and control can be reached with the keyboard, with a visible gold focus outline.
+- Enter presses Start.
 - If WebGL isn't available, a plain fallback page shows the same contact links.
 
 ## Controls
 
 | Input | Action |
 |-------|--------|
-| Click **Start** / press **Enter** | Go to the notice board |
-| **Back** / **Esc** | Return to the film |
+| Click **Start** / press **Enter** | Go to the portfolio (`/work`) |
 | **Sound: Off/On** | Toggle all audio |
-| Tab | Move between notes on the board |
 
 **Dev mode:** add `#dev` to the URL (`https://matteszk.github.io/#dev`) to show a scene counter with ◀ ▶ buttons for jumping between shots.
 
@@ -137,13 +133,12 @@ Inside the intro's `index.html`, the script is organized roughly in this order:
 2. Terrain, textures, trees, mountains, castle, village and props
 3. The goat rig, gaits and blob shadow
 4. Shot definitions and the shot-order list
-5. The notice board, its notes and the clickable link layer
+5. The retired notice-board scene (unused; Start now goes straight to `/work`)
 6. Audio: sound effects and music
 7. The main loop: film mode and board mode
 
 ## Roadmap
 
-- [ ] Project case studies as more notes on the board
 - [ ] A "Skip intro" link to a fast, plain portfolio page
 - [ ] Respect `prefers-reduced-motion`
 - [ ] Lower grass and texture detail automatically on weak devices
