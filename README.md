@@ -1,82 +1,25 @@
 # matteszk.github.io
 
-The portfolio homepage of **Matthew Szklarz**, WordPress and frontend developer.
+[Matthew Szklarz’s portfolio](https://matthewszklarz.com/) opens with **Bran Valley**, a real-time Three.js title sequence in the style of a late-1990s console game. [Play the intro](https://matthewszklarz.com/#play) or [go straight to the work](https://matthewszklarz.com/work/).
 
-It's an interactive 3D title screen in the style of a certain late-90s console game. A black mountain goat gallops, prances, grazes and naps through a Carpathian landscape while the camera cuts between shots, like an attract-mode intro. Press **Start** to go to the portfolio, with case studies and links to my LinkedIn, GitHub and email.
+## The sequence
 
-**Live:** https://matteszk.github.io
+A black goat crosses a moonlit ridge from right to left. A kid catches up in the meadow. They run through a Transylvanian village and across the bridge before the camera circles Bran Castle. The final shot finds them drinking by the river as the sun sets over nine seconds. The moon rises and holds its position through the dissolve back to the ridge.
 
----
+The scene renders at 720 × 405. Models and textures are generated locally, with a separate canvas for the glowing wordmark. The camera sequence runs for 56.75 seconds the first time. The overlap returns to 2.55 seconds into the first shot, so subsequent loops match the 54.2-second score.
 
-## Highlights
+## Controls and accessibility
 
-- **Single static file.** One `index.html` with no build step, no framework and no backend.
-- **Procedural everything.** Every model, texture and sound is generated in code at runtime. There are no image, model or audio assets.
-- **Cinematic attract loop.** Six camera shots cut together with fades: a moonlit ridge, an overhead sweep, a village, an apple orchard, a mountain valley, and a castle with bats.
-- **Spatial audio.** Hoofbeats are synthesized per footfall and panned by where the goat is on screen. There's also chewing and snoring, plus an original flute-and-cimbalom score.
-- **Retro rendering.** Smooth shading, soft low-contrast textures, a blob shadow under the goat and fog, all tuned to evoke N64-era graphics.
-
-## Features in detail
-
-### Scenes
-
-| # | Scene | What happens |
-|---|-------|--------------|
-| 1 | Moon ridge | The goat prances along a crest as a full moon sinks. The camera is nearly static. |
-| 2 | Overhead sweep | A high orbiting camera follows the goat across the fields. |
-| 3 | Village | A side-tracking shot past log cabins, a cabbage garden and a parked orange SUV, with a fir forest behind. |
-| 4 | Apple orchard | The goat grazes from apples spilling out of a tipped barrel as the camera cranes down and holds. |
-| 5 | Mountains | The goat gallops toward a snow-capped range. |
-| 6 | Castle | A castle inspired by Bran Castle sits in a valley at the foot of the mountains, with bats circling its tower. |
-
-### The goat
-
-- Built from jointed box primitives: hips and knees on each leg, plus a neck, head, tail and segmented horns.
-- Gaits are animated with per-leg phase offsets: a four-beat lope, a stiff-legged prance and a grazing idle.
-- When sleeping, the breathing animation drives both the body scale and the snore sound, so they stay in sync. The snore starts just before each inhale.
-- Placed on the terrain using the lower of the ground heights at its middle and its front and back legs, so it doesn't float on slopes.
-
-### Rendering
-
-- A heightfield terrain with per-face vertex colors gives large-scale grass and dirt variation. A small seamless blotch texture adds detail without obvious tiling.
-- Grain and fur textures are generated on canvases and softened toward their mean color for a low-contrast, painted look.
-- A final pass gives every remaining material a texture, so nothing renders flat.
-- Each goat run is precomputed as a line segment. Any scattered prop close to one is removed at load, so the goat never clips through trees, rocks or houses.
-
-### Audio (Web Audio API)
-
-- **Hooves:** a filtered noise burst plus a falling sine thud. Each hoof has its own base pitch, with random variation from step to step.
-- **Chewing:** a sweeping band of noise with a quick flutter, timed to the goat's jaw.
-- **Snoring:** a low, filtered sawtooth with a flutter, timed to the breathing animation.
-- **Music:** an original piece. The cimbalom plays alone for the first minute, using detuned string pairs with inharmonic overtones, then an ocarina-style flute joins over a drone and faint wind, all through a generated reverb.
-- Sound is off until the visitor turns it on, because browsers block audio until someone interacts with the page.
-
-### Accessibility and resilience
-
-- Every button and control can be reached with the keyboard, with a visible gold focus outline.
-- Enter presses Start.
-- If WebGL isn't available, a plain fallback page shows the same contact links.
-
-## Controls
-
-| Input | Action |
-|-------|--------|
-| Click **Start** / press **Enter** | Go to the portfolio (`/work`) |
-| **Sound: Off/On** | Toggle all audio |
-
-**Dev mode:** add `#dev` to the URL (`https://matteszk.github.io/#dev`) to show a scene counter with ◀ ▶ buttons for jumping between shots.
-
-## Tech
-
-- [three.js](https://threejs.org/) r128, loaded from cdnjs
-- Web Audio API, for all sound and music
-- Canvas 2D, for every texture
-- Google Fonts: Saira Extra Condensed (Start), Press Start 2P (UI), Pirata One and Caveat (notes)
-- Plain HTML, CSS and JavaScript
+- **Press Start**, clicking or tapping the scene, **Enter**, **Space** and **Skip intro** lead to /work/.
+- **Pause** stops the scene and audio. Leaving the tab also suspends playback.
+- **Sound** starts off. The browser requests the single music track, *Moon over Bran*, only when the visitor turns it on.
+- **Left and right arrows** step between shots. **1–6** select shots directly. **L** toggles the title. [#dev](https://matthewszklarz.com/#dev) exposes these controls on screen.
+- Visitors who prefer reduced motion land on /work/ by default. The portfolio brand links back to /#play, where they can choose Play from a still frame.
+- The static moon and wordmark remain usable links without JavaScript or WebGL.
 
 ## Running locally
 
-There's no build step, but the site has to be served over HTTP rather than opened as files: pages link to each other with root paths like `/work/` and `/#play`, and the intro loads its libraries from CDNs.
+There's no build step, but the site has to be served over HTTP rather than opened as files: pages link to each other with root paths like `/work/` and `/#play`, and the intro uses root-relative asset URLs.
 
 **Easiest (Mac):** run `bash preview.command` from the repo folder in Terminal. It starts a local server and opens the site in your browser.
 
@@ -116,39 +59,18 @@ To use a custom domain:
 
 ## Project structure
 
-```
-index.html                 # the 3D intro: markup, styles, scene, audio and UI
-work/index.html            # plain portfolio page: selected work, skills, experience
-work/images/               # project card images
-work/press-start/          # Press Start (this intro) case study: page and captures
-work/hals-big-dig/         # Hal's Big Dig case study: page, reel and stills
-preview.command            # double-click local preview (Mac)
-CNAME
-README.md
-```
-
-Inside the intro's `index.html`, the script is organized roughly in this order:
-
-1. Renderer, camera, sky, moon and lights
-2. Terrain, textures, trees, mountains, castle, village and props
-3. The goat rig, gaits and blob shadow
-4. Shot definitions and the shot-order list
-5. The retired notice-board scene (unused; Start now goes straight to `/work`)
-6. Audio: sound effects and music
-7. The main loop: film mode and board mode
-
-## Roadmap
-
-- [ ] A "Skip intro" link to a fast, plain portfolio page
-- [ ] Respect `prefers-reduced-motion`
-- [ ] Lower grass and texture detail automatically on weak devices
-- [ ] Self-host three.js and the fonts
-- [ ] Custom domain
+- **index.html** contains the accessible entry, responsive layout and reduced-motion routing.
+- **intro/valley.js** builds the scene, animates the two rigs and handles playback.
+- **intro/three.min.js** is the locally hosted Three.js r128 runtime.
+- **intro/ridge.webp** and **intro/title.webp** provide the static fallback.
+- **intro/moon-over-bran.mp3** is the optional score.
+- **work/** holds the portfolio and case studies. The Press Start case study documents the earlier intro.
+- **preview.command** serves the checkout for local testing.
+- **CNAME** sets the custom domain.
 
 ## Credits
 
-Concept and art direction by Matthew Szklarz. The code was written by Claude, an AI model, through many rounds of my direction and feedback.
-Inspired by the attract screens of late-90s 3D console games. All models, textures, animation, sound effects and music are original and generated in code; no assets were taken from any game.
+Concept and art direction by Matthew Szklarz. The earlier portfolio intro was built with Claude. The Bran Valley sequence was developed with ChatGPT and Codex using original models, animation, textures and music. [Three.js](https://threejs.org/) is distributed under the [MIT license](intro/three.LICENSE.txt).
 
 ## Contact
 
