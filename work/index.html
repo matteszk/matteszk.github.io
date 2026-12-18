@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#180f1d">
 <title>Work — Matthew Szklarz</title>
 <link rel="icon" href="manual/apple.svg">
-<link rel="stylesheet" href="manual/hero.css?v=motion1"><link rel="stylesheet" href="manual/pages.css">
+<link rel="stylesheet" href="manual/hero.css?v=a2957ea153"><link rel="stylesheet" href="manual/pages.css">
+<link rel="stylesheet" href="manual/journey.css?v=a0be7e8c1b">
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -20,19 +21,15 @@
 <main id="main">
  <section class="hero" aria-labelledby="profile">
   <div class="scene" id="scene">
-   <img class="land" src="manual/overlook.webp" alt="A meadow above a Transylvanian village, with Bran Castle in the distance." fetchpriority="high">
-   <img class="land daylight" src="manual/overlook-day.webp" alt="" fetchpriority="low" decoding="async">
+   <canvas id="valley" role="img" aria-label="Two black goats on the hill above a Transylvanian village and Bran Castle."></canvas>
    <canvas class="air" aria-hidden="true"></canvas>
    <div id="stage" class="stage" role="group" aria-label="An adult goat and a kid in the meadow">
-    <div class="shade big"></div><div class="shade little"></div>
-    <canvas id="herd" aria-hidden="true"></canvas>
-    <img class="poster" src="manual/herd.webp" alt="A black goat and his kid.">
     <canvas class="grass" aria-hidden="true"></canvas>
     <button type="button" class="kid" aria-label="Feed the kid" title="Feed the kid"></button>
     <button type="button" class="buck" aria-label="Feed the adult goat" title="Feed the adult goat"></button>
    </div>
    <button class="sky" type="button" hidden aria-label="Make a shooting star"><canvas aria-hidden="true"></canvas></button>
-   <button class="moon" type="button" hidden aria-label="Switch to daylight" title="Switch to daylight"></button>
+
   </div>
   <div class="profile">
    <p class="role">Senior Frontend Developer <b aria-hidden="true"></b> Boston, MA</p>
@@ -46,7 +43,21 @@
   </div>
   <div class="controls" hidden>
    <button class="feed" type="button"><img src="manual/apple.svg" width="24" height="24" alt="" draggable="false"><span>Feed an apple</span></button>
+   <button type="button" class="follow" hidden aria-controls="journey">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2h2v20h-2z" fill="#dab078" stroke="#492c21"/><path d="M3 4h14l5 4-5 4H3z" fill="#ebbb67" stroke="#44242c" stroke-width="1.4"/><path d="M16 13H5l-4 3.5L5 20h11z" fill="#bf7945" stroke="#44242c" stroke-width="1.4"/><path d="M5 6h11l2 1.4" fill="none" stroke="#fff7ce" stroke-width="1.5"/></svg>
+    <span>Follow the goats</span>
+   </button>
   </div>
+  <div class="journey" id="journey" role="group" aria-label="The village and Bran Castle loop" inert>
+   <div class="travel">
+    <button class="return" type="button">
+     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4L4 12l8 8M4 12h16"/></svg>
+     <span>Back to the hill</span>
+    </button>
+    <button class="time" type="button"><span>Pause</span></button>
+   </div>
+  </div>
+  <span class="sr trip-status" role="status"></span>
   <span id="status" class="sr" role="status"></span>
  </section>
  <div class="manual">
@@ -108,8 +119,10 @@
 </footer>
 </div>
 <script src="manual/hero-input.js?v=motion1" defer></script>
-<script src="manual/sky.js?v=motion1" defer></script>
+<script src="manual/sky.js?v=58e9f33aba" defer></script>
 <script src="/intro/three.min.js" defer></script>
 <script src="manual/pair.js" defer></script>
-<script src="manual/hero.js?v=motion1" defer></script>
+<script src="manual/village.js?v=9693b89a92" defer></script>
+<script src="manual/hero.js?v=e8c280dfe2" defer></script>
+<script src="manual/journey.js?v=6b8407a1f9" defer></script>
 </body></html>

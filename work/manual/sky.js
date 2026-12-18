@@ -1,31 +1,17 @@
-// The sky and the pointer share the same coordinates as the 2041 × 770 cover.
+// Pointer positions use the framing of the 3D overlook, including its mobile crop.
 ;(()=>{
  const scene=document.querySelector('#scene')
- const sky=scene.querySelector('.sky'),disc=scene.querySelector('.moon')
- const daylight=scene.querySelector('.daylight')
+ const sky=scene.querySelector('.sky')
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  let reduced=motion.matches
  const canvas=sky.querySelector('canvas'),ctx=canvas.getContext('2d')
  const W=2041,H=280
- const ready=()=>{if(daylight.naturalWidth)disc.hidden=false}
- daylight.addEventListener('load',ready,{once:true})
- ready()
- bindHeroButton(disc,()=>{
-   const day=scene.classList.toggle('sunny')
-   if(ctx)syncSky()
-   disc.title=day?'Switch to moonlight':'Switch to daylight'
-   disc.setAttribute('aria-label',disc.title)
-   scene.dispatchEvent(new Event('lightchange'))
- })
+ scene.addEventListener('journeychange',()=>{if(scene.inert)reset()})
  if(!ctx)return
 
  // Trace the trees, ridge, steeple and castle once. The same clipping path
  // trims both the hit area and every trail, even with the phone crop.
- const ridge=[[55,0],[157,66],[207,138],[270,153],[287,162],[433,203],
-   [518,218],[610,225],[634,218],[690,235],[811,232],[941,251],[997,238],
-   [1088,210],[1121,210],[1134,183],[1142,211],[1280,214],[1360,248],
-   [1400,260],[1460,250],[1511,232],[1555,239],[1647,226],[1697,175],
-   [1743,147],[1763,158],[1784,111],[1841,84],[1910,34],[1992,0]]
+ const ridge=[[303,0],[245,99],[205,151],[421,190],[520,206],[685,204],[923,249],[1102,220],[1141,202],[1176,212],[1313,216],[1512,261],[1623,226],[1696,170],[1773,116],[1843,164],[1928,102],[1995,62],[2041,12]]
  sky.style.clipPath='polygon('+ridge.map(([x,y])=>100*x/W+'% '+100*y/H+'%').join(',')+')'
  sky.style.height=100*H/770+'%'
  canvas.width=W;canvas.height=H
@@ -59,7 +45,7 @@
      let room=Infinity
      for(let j=1;j<=20;j++){
        const u=j/20,px=x+dx*u,py=y+dy*u-bow*4*u*(1-u)
-       room=Math.min(room,Math.hypot(px-1510,py-190)-102,py-8)
+       room=Math.min(room,Math.hypot(px-1510,py-169)-102,py-8)
      }
      if(room>score){score=room;best={x,y,dx,dy,bow}}
      if(score>0)break
@@ -95,7 +81,7 @@
    frame=0;wishes=[];ctx.clearRect(0,0,W,H);sky.classList.remove("wishing")
  }
  function syncSky(){
-   sky.disabled=sky.hidden=reduced||scene.classList.contains('sunny')
+   sky.disabled=sky.hidden=reduced
    if(sky.hidden)reset()
  }
  bindHeroButton(sky,e=>{

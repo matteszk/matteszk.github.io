@@ -20,28 +20,18 @@ svg{display:inline-block;width:.92em;height:.92em;vertical-align:-.06em;flex-shr
 .hero{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2041/770}
 .hero::after{content:"";position:absolute;inset:auto 0 -1px;height:17%;pointer-events:none;background:linear-gradient(0deg,var(--base) 0%,#170f1cc4 26%,transparent 100%)}
 .scene{position:absolute;inset:0;user-select:none;-webkit-user-select:none}
-.land,.air,.poster,.grass,#herd,.scene::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#valley,.air,.grass,.scene::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .scene::after{content:''}
 .air,.stage{z-index:1}
 .stage{position:absolute;left:60.8%;top:30.25%;width:33.32%;height:59.61%}
-.stage:not(.live) #herd,.stage.live .poster{visibility:hidden}
 .stage button{position:absolute;border-radius:44%;display:none;cursor:pointer}
 .stage.interactive button{display:block}
-.stage[data-fed]::after{content:"♥";position:absolute;font:20px/1 sans-serif;color:#fb5134;text-shadow:0 1px 2px #3f162a;left:31%;top:45%;pointer-events:none}
-.stage[data-fed="buck"]::after{left:46%;top:12%}
-.daylight{opacity:0}
-.sunny .daylight{opacity:1}
 .sky{position:absolute;left:0;top:0;width:100%;display:block;z-index:2}
 .sky canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .sky:focus-visible::after{position:absolute;content:"";left:62.5%;top:45%;transform:translate(-50%,-50%);width:36px;height:36px;border:3px solid var(--gold);border-radius:50%}
-@media(prefers-reduced-motion:no-preference){.daylight{transition:opacity 1.2s linear}}
-.stage .buck{left:38.5%;width:43%;top:29%;height:57%;clip-path:polygon(0 0,100% 0,100% 100%,29% 100%,27% 53%,0% 53%)}
-.stage .kid{left:25%;width:24.8%;top:60%;height:33%}
-.moon{position:absolute;left:69.55%;top:12.9%;width:8.9%;aspect-ratio:1;border-radius:50%;z-index:3}
-.moon:focus-visible,.stage button:focus-visible{border-radius:50%;clip-path:none}
-.shade{position:absolute;transform:rotate(-8deg);background:radial-gradient(ellipse closest-side,#180d1fff 0%,#1c101eb8 52%,transparent 100%);pointer-events:none}
-.big{left:44.5%;top:77%;height:11%;width:40%}
-.little{left:25%;top:86.5%;height:7%;width:26%}
+.stage .buck{left:40%;width:42%;top:32%;height:55%;clip-path:polygon(0 0,100% 0,100% 100%,29% 100%,27% 53%,0% 53%)}
+.stage .kid{left:23%;width:24%;top:61%;height:34%}
+.stage button:focus-visible{border-radius:50%;clip-path:none}
 .profile{position:absolute;top:21%;left:4.4%;z-index:3;text-shadow:0 2px 5px #140918db}
 .role{margin:0 0 .89cqw;display:flex;align-items:center;gap:1.25em;text-transform:uppercase;color:var(--gold);font-weight:600;letter-spacing:.208em;font-size:1.179cqw}
 .role b{display:inline-block;width:.63em;height:.63em;background:currentColor;transform:rotate(45deg)}
@@ -72,13 +62,13 @@ h1 span{display:inline-block}
  .copy{font-size:clamp(16px,3.1cqw,21px);max-width:23em;text-wrap:balance;margin:2.1cqw auto .88cqw}
  .wide{display:none}
  .scene{position:relative;inset:auto;left:-84%;width:188%;aspect-ratio:2041/770;margin:-5.4cqw 0 0}
- .land,.air{mask-image:linear-gradient(transparent,#000 18%);-webkit-mask-image:linear-gradient(transparent,#000 18%)}
+ #valley,.air{mask-image:linear-gradient(transparent,#000 10%);-webkit-mask-image:linear-gradient(transparent,#000 10%)}
  .profile{order:0}.hero{display:flex;flex-direction:column}.scene{order:1;flex:none}
  .scene::after{display:none}
  .hero::after{height:14%;background:linear-gradient(0deg,var(--base) 5%,#170f1c95 60%,transparent)}
  .controls{right:50%;transform:translateX(50%);bottom:0;white-space:nowrap;font-size:16px}
  /* Leave the full 44px feed row clear of the kid's hooves. */
- .stage{margin-top:min(0px,5.4% - 45px)}
+ .stage{margin-top:0}
  .feed img{width:20px;height:20px}
 }
 @media(max-width:646px){
@@ -93,7 +83,6 @@ h1 span{display:inline-block}
 
 .hero::after{height:16%;background:linear-gradient(transparent,rgba(16,11,27,.55))}
 .scene::after{background:linear-gradient(93deg,#121329b8 4%,#1e112c80 34%,transparent 65%),linear-gradient(180deg,#11092487,transparent 14%)}
-.shade{transform:rotate(-5deg)}
 .feed img{filter:drop-shadow(1px 2px 1px #210d0b80)}
 @media(max-width:800px){
  .scene::after{background:none;display:block}
@@ -102,5 +91,4 @@ h1 span{display:inline-block}
 }
 /* Keep the motion controls out of the layout while the preference changes. */
 @media (prefers-reduced-motion:reduce){
- .hero .controls,.hero .stage button,.hero .sky,.held-apple,.stage[data-fed]::after{display:none}
 }
