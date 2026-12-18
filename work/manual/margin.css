@@ -1,0 +1,9 @@
+/* Use the full page width for every inscription, even on shorter pages. */
+.vertical{
+ position:absolute;inset:0 auto 0 0;width:var(--rail-width);
+ display:flex;align-items:center;justify-content:center;
+ writing-mode:vertical-rl;transform:rotate(180deg);overflow:hidden;
+ white-space:nowrap;pointer-events:none;user-select:none;
+ font:italic max(4cqw,min(5.5cqw,1.75rem))/1 var(--display);letter-spacing:.006em;
+ color:rgba(255,247,255,.24);background:var(--grain),var(--edge);background-blend-mode:multiply
+}

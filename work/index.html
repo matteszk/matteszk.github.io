@@ -1,305 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Work — Matthew Szklarz, Frontend Developer</title>
-<meta name="description" content="Matthew Szklarz is a frontend developer who makes websites fast, accessible, and a little bit delightful. Selected work, skills, and experience.">
-<meta property="og:title" content="Matthew Szklarz — Frontend Developer">
-<meta property="og:description" content="Selected work, skills, and experience.">
-<meta name="theme-color" content="#1c1820">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 10.5 10 8.6 4.6 12.4 4 19.6l3.6 7.2 5.6 2.6 2.8-1.2 2.8 1.2 5.6-2.6 3.6-7.2-.6-7.2L22 8.6z' fill='%23b51f24'/%3E%3Cpath d='M16 10.5 10 8.6 4.6 12.4 4 19.6l5.4-2.4 3.4-5.4z' fill='%23e8453a'/%3E%3Cpath d='M16 10.5l-3.2 1.3-3.4 5.4L16 19l6.6-1.8-3.4-5.4z' fill='%23d42a2a'/%3E%3Cpath d='M4 19.6l3.6 7.2 5.6 2.6L16 19l-6.6-1.8z' fill='%23d42a2a'/%3E%3Cpath d='M16 10.5l3.2 1.3 3.4 5.4 5.4 2.4-.6-7.2L22 8.6z' fill='%23d42a2a'/%3E%3Cpath d='M15.2 10.8 15.6 4h1.8l-.6 6.8z' fill='%234a3020'/%3E%3Cpath d='M16.8 6.6c1.6-2.6 4.6-3.4 7-2.4-1.4 2.6-4.4 3.6-7 2.4z' fill='%235c8a32'/%3E%3C/svg%3E">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Germania+One&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#1c1820; --bg2:#25202a; --card:#2b2530; --line:#3e3546;
-    --ink:#f1e8d2; --muted:#b9ad98; --gold:#e7b84a; --red:#d42a2e;
-    --paper:#e9dfc4; --paperInk:#2a1e14;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-  a{color:var(--gold);text-underline-offset:3px}
-  a:hover{color:#f3cf74}
-  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
-  h1,h2,h3{font-family:"Germania One",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
-  .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:#1c1820;padding:8px 12px;border-radius:4px;z-index:10}
-  .skip:focus{left:8px}
-
-  /* header */
-  header.top{border-bottom:1px solid var(--line);background:var(--bg2)}
-  header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
-  .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:"Germania One",Georgia,serif;font-size:1.15rem}
-  .brand svg{width:28px;height:28px;flex:none}
-  nav.top a{color:var(--muted);text-decoration:none;font-size:.92rem;margin-left:20px}
-  nav.top a:hover{color:var(--ink)}
-  nav.top a.play{color:var(--gold)}
-  @media (max-width:640px){nav.top a{margin-left:14px}}
-
-  /* 3D hero banner */
-  .hero3d{position:relative;height:clamp(240px,40vw,440px);background:var(--bg);overflow:hidden}
-  .hero3d canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s ease}
-  .hero3d.ready canvas{opacity:1}
-  .hero3d::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
-  @media (prefers-reduced-motion:reduce){.hero3d canvas{transition:none}}
-  .hero3d + .hero{position:relative;z-index:1;margin-top:-4rem;padding-top:0;pointer-events:none}
-  .hero3d + .hero .links,.hero3d + .hero .lead,.hero3d + .hero .role,.hero3d + .hero .avail{pointer-events:auto} /* the title lets clicks through to the ground */
-  @media (max-width:640px){.hero3d + .hero{margin-top:-2rem}}
-
-  /* hero */
-  .hero{padding-top:72px;padding-bottom:48px}
-  .hero h1,section h2{font-family:"Germania One",Georgia,serif;letter-spacing:.01em}
-  .hero h1{font-size:clamp(2.8rem,7.5vw,4.4rem)}
-  .hero .role{margin:10px 0 22px;color:var(--gold);font-size:1.05rem;letter-spacing:.02em}
-  .hero p.lead{font-size:1.18rem;max-width:40em;margin:0 0 26px;color:var(--ink)}
-  .links{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;background:var(--card)}
-  .btn:hover{border-color:var(--gold);color:var(--ink)}
-  .btn.primary{background:var(--gold);border-color:var(--gold);color:#1c1820}
-  .btn.primary:hover{background:#f3cf74;color:#1c1820}
-  .btn svg{width:18px;height:18px}
-  .avail{margin-top:18px;color:var(--muted);font-size:.92rem}
-
-  section{padding:44px 0;border-top:1px solid var(--line)}
-  section h2{font-size:2rem;margin-bottom:22px}
-
-  /* project cards: aged paper */
-  .projects{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
-  .card{position:relative;background:var(--paper);color:var(--paperInk);border-radius:3px;padding:0 0 20px;box-shadow:0 10px 24px rgba(0,0,0,.35);
-    background-image:radial-gradient(ellipse at 20% 15%,rgba(120,80,30,.10),transparent 55%),radial-gradient(ellipse at 85% 80%,rgba(120,80,30,.12),transparent 50%);overflow:hidden}
-  .card .art{height:150px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid rgba(60,40,20,.18)}
-  .card .art svg{width:100%;height:100%}
-  .card .art.photo{height:auto;aspect-ratio:16/10}.card .art.photo img{width:100%;height:100%;object-fit:cover;display:block}
-  .card .body{padding:16px 20px 0}
-  .card h3{font-size:1.45rem;margin-bottom:4px}
-  .card .meta{font-size:.82rem;color:#6a5844;margin-bottom:10px}
-  .card p{margin:0 0 12px;font-size:.96rem;line-height:1.55}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
-  .tags li{font-size:.76rem;padding:3px 8px;border-radius:99px;background:rgba(60,40,20,.10);color:#4a3a28}
-  .card p.aside{font-style:italic;font-size:.88rem;color:#6a5844}
-
-  .card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s cubic-bezier(.2,.8,.2,1)}
-  .card:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.45)}
-  .card .art{overflow:hidden}
-  .card .art img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-  .card:hover .art img{transform:scale(1.04)}
-  .card:focus-within{outline:2px solid var(--gold);outline-offset:3px}
-  @media (prefers-reduced-motion:reduce){.card,.card .art img,.card h3 a.cardlink{transition:none}.card:hover,.card:hover .art img{transform:none}}
-  .card h3 a.cardlink{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:transparent;transition:text-decoration-color .3s ease}
-  .card h3 a.cardlink::after{content:"";position:absolute;inset:0}
-  .card h3 a.cardlink:focus-visible{outline:none}
-  .card:hover h3 a.cardlink{text-decoration-color:currentColor}
-
-  /* skills */
-  .skills{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .skills h3{font-size:1.25rem;color:var(--gold);margin-bottom:8px}
-  .skills ul{margin:0;padding:0;list-style:none;color:var(--muted)}
-  .skills li{padding:3px 0}
-
-  /* experience */
-  .job{display:grid;grid-template-columns:180px 1fr;gap:8px 28px;padding:18px 0;border-top:1px dashed var(--line)}
-  .job:first-of-type{border-top:0;padding-top:0}
-  .job .when{color:var(--muted);font-size:.92rem;padding-top:4px}
-  .job h3{font-size:1.35rem}
-  .edu-note{margin:2px 0 0;color:var(--muted);font-size:.95rem}
-  .edu-note a{text-decoration:underline;text-underline-offset:3px}
-  .job .co{color:var(--gold);font-size:.95rem;margin:2px 0 8px}
-  .job ul{margin:0;padding-left:18px;color:var(--ink)}
-  .job li{margin:4px 0}
-  @media (max-width:640px){.job{grid-template-columns:1fr}.job .when{padding:0}}
-
-  footer{border-top:1px solid var(--line);padding:36px 0 60px;color:var(--muted);font-size:.92rem}
-  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
-
-
-  /* fond memories: compact rows for older work */
-  .memories-lead{color:var(--muted);margin:-6px 0 18px}
-  .memories{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:720px}
-  .memory{position:relative;display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);transition:border-color .3s ease,background-color .3s ease}
-  .memory:hover{border-color:var(--gold)}
-  .memory img{width:132px;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:3px;display:block}
-  .memory h3{margin:0 0 4px;font-size:1.25rem}
-  .memory .year{font-family:Inter,system-ui,sans-serif;font-size:.85rem;color:var(--muted);margin-left:6px}
-  .memory p{margin:0;color:var(--muted);font-size:.95rem}
-  .memory a.cardlink{color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .3s ease}
-  .memory a.cardlink::after{content:"";position:absolute;inset:0}
-  .memory:hover a.cardlink{text-decoration-color:currentColor}
-  .memory:focus-within{outline:2px solid var(--gold);outline-offset:3px}
-  @media (max-width:520px){.memory{grid-template-columns:96px 1fr;gap:12px}.memory img{width:96px}}
-  @media (prefers-reduced-motion:reduce){.memory,.memory a.cardlink{transition:none}}
-
-  /* selected work cards in the same dark style as the fond memories rows */
-  .card{background:var(--bg2);background-image:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:none;overflow:hidden;
-    transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s ease,box-shadow .35s cubic-bezier(.2,.8,.2,1)}
-  .card:hover{border-color:var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.4)}
-  .card .art{border-bottom:1px solid var(--line)}
-  .card .meta,.card p.aside{color:var(--muted)}
-  .tags li{background:rgba(231,184,74,.10);color:var(--muted)}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#180f1d">
+<title>Work — Matthew Szklarz</title>
+<link rel="icon" href="manual/apple.svg">
+<link rel="stylesheet" href="manual/hero.css"><link rel="stylesheet" href="manual/pages.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/#play" aria-label="Matthew Szklarz — play the intro"><svg xmlns='http://www.w3.org/2000/svg' width='30' height='30' aria-hidden='true' focusable='false' viewBox='0 0 32 32'><path d='M16 10.5 10 8.6 4.6 12.4 4 19.6l3.6 7.2 5.6 2.6 2.8-1.2 2.8 1.2 5.6-2.6 3.6-7.2-.6-7.2L22 8.6z' fill='#b51f24'/><path d='M16 10.5 10 8.6 4.6 12.4 4 19.6l5.4-2.4 3.4-5.4z' fill='#e8453a'/><path d='M16 10.5l-3.2 1.3-3.4 5.4L16 19l6.6-1.8-3.4-5.4z' fill='#d42a2a'/><path d='M4 19.6l3.6 7.2 5.6 2.6L16 19l-6.6-1.8z' fill='#d42a2a'/><path d='M16 10.5l3.2 1.3 3.4 5.4 5.4 2.4-.6-7.2L22 8.6z' fill='#d42a2a'/><path d='M15.2 10.8 15.6 4h1.8l-.6 6.8z' fill='#4a3020'/><path d='M16.8 6.6c1.6-2.6 4.6-3.4 7-2.4-1.4 2.6-4.4 3.6-7 2.4z' fill='#5c8a32'/></svg></a>
-    <nav class="top" aria-label="Page">
-      <a href="#projects">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-    </nav>
-  </div>
+<a href="#main" class="skip">Skip to content</a>
+<div class="frame">
+<header class="site-header">
+ <nav aria-label="Site">
+  <a href="/#play" class="play"><img alt="" width="36" height="36" src="/work/manual/cartridge.svg"><span>Play title screen</span></a>
+  <a class="contact" href="mailto:mszklarz@gmail.com"><img alt="" width="36" height="36" src="/work/manual/letter.svg"><span>Get in touch</span></a>
+ </nav>
 </header>
-
 <main id="main">
-  <div class="hero3d" id="hero3d" aria-hidden="true"><canvas></canvas></div>
-  <div class="wrap hero">
-    <h1>Matthew Szklarz</h1>
-    <p class="role">Frontend developer · Boston, MA</p>
-    <p class="lead">I make websites fast, accessible, and a little bit delightful. My path runs from an interactive art degree to HTML5 games for PBS Kids and Sesame Street to senior developer on Mendix's corporate site, where I built a component-based page system for content editors and tuned performance, Core Web Vitals, and accessibility.</p>
-    <div class="links">
-      <a class="btn primary" href="mailto:mszklarz@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        Email</a>
-      <a class="btn" href="https://www.linkedin.com/in/matthew-szklarz">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>
-        LinkedIn</a>
-      <a class="btn" href="https://github.com/matteszk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7" cy="5" r="2.2"/><circle cx="7" cy="19" r="2.2"/><circle cx="17" cy="8" r="2.2"/><path d="M7 7.2v9.6M17 10.2c0 4.5-10 3-10 6.6"/></svg>
-        GitHub</a>
-    </div>
-    <p class="avail">Open to remote roles or relocation.</p>
+ <section class="hero" aria-labelledby="profile">
+  <div class="scene" id="scene">
+   <img class="land" src="manual/overlook.webp" alt="A meadow above a Transylvanian village, with Bran Castle in the distance." fetchpriority="high">
+   <img class="land daylight" src="manual/overlook-day.webp" alt="" fetchpriority="low" decoding="async">
+   <canvas class="air" aria-hidden="true"></canvas>
+   <div id="stage" class="stage" role="group" aria-label="An adult goat and a kid in the meadow">
+    <div class="shade big"></div><div class="shade little"></div>
+    <canvas id="herd" aria-hidden="true"></canvas>
+    <img class="poster" src="manual/herd.webp" alt="A black goat and his kid.">
+    <canvas class="grass" aria-hidden="true"></canvas>
+    <button type="button" class="kid" aria-label="Feed the kid" title="Feed the kid"></button>
+    <button type="button" class="buck" aria-label="Feed the adult goat" title="Feed the adult goat"></button>
+   </div>
+   <button class="sky" type="button" hidden aria-label="Make a shooting star"><canvas aria-hidden="true"></canvas></button>
+   <button class="moon" type="button" hidden aria-label="Switch to daylight" title="Switch to daylight"></button>
   </div>
-
-  <section id="projects" aria-labelledby="h-projects">
-    <div class="wrap">
-      <h2 id="h-projects">Selected work</h2>
-      <div class="projects">
-        <article class="card">
-          <div class="art photo"><img src="images/goat-apples.png" alt="A blocky black goat with curved horns standing among scattered red apples on a warm studio backdrop" width="1600" height="1000" loading="lazy"></div>
-          <div class="body">
-            <h3><a class="cardlink" href="press-start/">Press Start</a></h3>
-            <p class="meta">Personal project · 2026</p>
-            <p>A 3D attract-mode title screen for my new site. My first project after a break, inspired by my favorite hero, who took seven years off and came back just fine.</p>
-            <ul class="tags"><li>Art direction</li><li>AI collaboration</li><li>three.js</li></ul>
-          </div>
-        </article>
-        <article class="card">
-          <div class="art photo"><img src="images/animation-canvas-card.jpg" alt="" width="1200" height="750" loading="lazy"></div>
-          <div class="body">
-            <h3><a class="cardlink" href="animation-canvas/">Mendix storytelling animations</a></h3>
-            <p class="meta">Mendix · mendix.com homepage</p>
-            <p>Canvas animations I pitched and built from static comps, with live demos and the open-source helper behind them.</p>
-            <ul class="tags"><li>Canvas</li><li>Animation</li><li>JavaScript</li></ul>
-          </div>
-        </article>
-        <article class="card">
-          <div class="art photo"><img src="images/campaign-ctas-card.jpg" alt="" width="1200" height="750" loading="lazy"></div>
-          <div class="body">
-            <h3><a class="cardlink" href="campaign-ctas/">Campaign CTAs</a></h3>
-            <p class="meta">Mendix · WordPress plugin</p>
-            <p>Reusable call-to-action banners with automatic fallbacks, rebuilt as an open-source block plugin.</p>
-            <ul class="tags"><li>WordPress</li><li>Plugin</li><li>Block editor</li></ul>
-          </div>
-        </article>
-        <article class="card">
-          <div class="art photo"><img src="images/read-next-card-card.jpg" alt="" width="1200" height="750" loading="lazy"></div>
-          <div class="body">
-            <h3><a class="cardlink" href="read-next-card/">Read Next Card</a></h3>
-            <p class="meta">Mendix · WordPress plugin</p>
-            <p>A &#8220;Further reading&#8221; card that links to a chosen post, or picks the most related one on its own.</p>
-            <ul class="tags"><li>WordPress</li><li>Plugin</li><li>Block editor</li></ul>
-          </div>
-        </article>
-        <article class="card">
-          <div class="art photo"><img src="images/hals-big-dig-card.jpg" alt="" width="1200" height="750" loading="lazy"></div>
-          <div class="body">
-            <h3><a class="cardlink" href="hals-big-dig/">Hal's Big Dig</a></h3>
-            <p class="meta">CloudKid for PBS KIDS · <em>Nature Cat</em></p>
-            <p>A fast arcade fossil dig I pitched and programmed. Still live on PBS KIDS, ten years on!</p>
-            <ul class="tags"><li>Game design</li><li>Canvas</li></ul>
-          </div>
-        </article>
-      </div>
+  <div class="profile">
+   <p class="role">Senior Frontend Developer <b aria-hidden="true"></b> Boston, MA</p>
+   <h1 id="profile"><span>Matthew Szklarz</span></h1>
+   <p class="copy">I used to make games for kids. Now I build websites.<br class="wide"> I still like making things people want to play with.</p>
+   <nav class="contents" aria-label="On this page">
+    <a href="#projects">Selected work</a>
+    <a href="#about">About me</a>
+    <a href="#skills">Skills</a>
+   </nav>
+  </div>
+  <div class="controls" hidden>
+   <button class="feed" type="button"><img src="manual/apple.svg" width="24" height="24" alt="" draggable="false"><span>Feed an apple</span></button>
+  </div>
+  <span id="status" class="sr" role="status"></span>
+ </section>
+ <div class="manual">
+  <section id="projects" class="spread violet" aria-labelledby="work-title">
+   <div class="masthead"><h2 id="work-title">Selected work</h2></div>
+   <div class="fold works">
+    <div class="leaf"><span class="vertical" aria-hidden="true">The portfolio of Matthew Szklarz</span>
+      <article class="entry major press-start"><h3 class="bar"><a href="press-start/">Press Start</a></h3><div class="inner"><span class="spot art-kid" aria-hidden="true"><img src="/work/manual/kid-ink.webp" alt="" width="565" height="565"></span><div class="details"><p class="credit">Personal project · Three.js</p><p>Watch both versions of my title screen, from a lone goat crossing the moon to a pair racing through Transylvania.</p></div></div></article>
+<article class="entry minor animation-canvas"><h3 class="bar"><a href="animation-canvas/">Mendix storytelling animations</a></h3><div class="inner"><img class="shot" src="images/animation-canvas-card.jpg" alt="" loading="lazy"><div class="details"><p class="credit">Mendix · Canvas</p><p>I turned static homepage designs into interactive animations. Try steering the star field or explore the code behind the demos.</p></div></div></article>
+<article class="entry minor campaign-ctas"><h3 class="bar"><a href="campaign-ctas/">Campaign CTAs</a></h3><div class="inner"><img class="shot" src="images/campaign-ctas-card.jpg" alt="" loading="lazy"><div class="details"><p class="credit">Mendix · WordPress</p><p>A campaign can appear on hundreds of posts. I built a plugin so editors could update the banner in one place.</p></div></div></article>
+      <div class="folio"><span>1</span></div>
     </div>
-  </section>
-
-  <section id="memories" aria-labelledby="h-memories">
-    <div class="wrap">
-      <h2 id="h-memories">Fond memories</h2>
-      <p class="memories-lead">Older work I still love.</p>
-      <ul class="memories">
-        <li class="memory">
-          <img src="images/midnight-mario-card.jpg" alt="" width="1200" height="750" loading="lazy">
-          <div>
-            <h3><a class="cardlink" href="midnight-mario/">Midnight Mario</a> <span class="year">2012</span></h3>
-            <p>An interactive projection for Minneapolis's annual Nuit Blanche. Processing, with a Kinect camera watching for shadows.</p>
-          </div>
-        </li>
-      </ul>
+    <div class="leaf"><span class="vertical" aria-hidden="true">The portfolio of Matthew Szklarz</span>
+      <article class="entry major hals-big-dig"><h3 class="bar"><a href="hals-big-dig/">Hal’s Big Dig</a></h3><div class="inner"><span class="spot art-pad" aria-hidden="true"><img src="/work/manual/pad-ink.webp" alt="" width="565" height="565"></span><div class="details"><p class="credit">CloudKid · PBS KIDS</p><p>I pitched and programmed a fossil hunt for <em>Nature Cat</em>. Dig against the clock, set off power-ups and put a dinosaur back together.</p></div></div></article>
+<article class="entry minor read-next-card"><h3 class="bar"><a href="read-next-card/">Read Next Card</a></h3><div class="inner"><img class="shot" src="images/read-next-card-card.jpg" alt="" loading="lazy"><div class="details"><p class="credit">Mendix · WordPress</p><p>Editors can pick what to read next or let the block find a related article. I built both options into one card.</p></div></div></article>
+<article class="entry minor midnight-mario"><h3 class="bar"><a href="midnight-mario/">Midnight Mario</a></h3><div class="inner"><img class="shot" src="midnight-mario/northern-spark-2012.jpg" alt="" loading="lazy"><div class="details"><p class="credit">Northern Spark · 2012</p><p>Watch a Kinect turn a Minneapolis wall into a game where passersby collect coins with their shadows.</p></div></div></article>
+      <div class="folio"><span>2</span></div>
     </div>
+   </div>
   </section>
-
-  <section id="skills" aria-labelledby="h-skills">
-    <div class="wrap">
-      <h2 id="h-skills">Skills</h2>
-      <div class="skills">
-        <div><h3>Frontend</h3><ul><li>JavaScript, HTML5, CSS, Sass</li><li>Responsive design</li><li>CSS/JS animation</li><li>HTML Canvas, particle systems</li><li>Reduced-motion support</li></ul></div>
-        <div><h3>WordPress</h3><ul><li>Custom themes, PHP</li><li>Advanced Custom Fields (ACF)</li><li>Custom plugins and blocks</li><li>WP Engine</li></ul></div>
-        <div><h3>Tools and quality</h3><ul><li>Git, npm, Gulp, DeployBot</li><li>WCAG accessibility</li><li>Lighthouse, Core Web Vitals</li><li>SEO, Segment, Google Tag Manager</li><li>Optimizely, Claude Code</li></ul></div>
-      </div>
+  <section class="spread blue" id="about" aria-labelledby="about-title">
+   <div class="masthead"><h2 id="about-title">About me</h2></div>
+   <div class="fold about">
+    <div class="leaf">
+      <span class="vertical" aria-hidden="true">The portfolio of Matthew Szklarz</span>
+      <section class="bio" aria-labelledby="bio-title">
+       <h3 id="bio-title">From games to websites</h3>
+       <p>At CloudKid, I made games for PBS KIDS and Sesame Street. For <a href="hals-big-dig/">Hal’s Big Dig</a>, I had to figure out how often a dog should dig up a dinosaur bone.</p>
+       <img class="discovery" src="/work/manual/discovery-ink.webp" width="1152" height="768" alt="A small dog in a red scarf touches noses with a triceratops fossil.">
+       <p>At Mendix, I built WordPress tools so editors could publish without waiting on a developer. I still found ways to play. One of the team’s static designs became <a href="animation-canvas/#h-stars">a star field you&nbsp;can&nbsp;steer</a>.</p>
+       <p>I’m based in Boston and open to remote work or relocation.</p>
+      </section>
+      <div class="folio"><span>3</span></div>
     </div>
-  </section>
-
-  <section id="experience" aria-labelledby="h-exp">
-    <div class="wrap">
-      <h2 id="h-exp">Experience</h2>
-      <div class="job">
-        <div class="when">2017 – 2025</div>
-        <div><h3>Senior Web Developer</h3><p class="co"><a href="https://www.mendix.com/" target="_blank" rel="noopener">Mendix</a></p>
-          <ul>
-            <li>Built an ACF-based page builder with reusable components, so content editors could create and publish pages without developer help.</li>
-            <li>Pitched and built <a href="animation-canvas/">canvas animations for the 2025 homepage</a> from the design team&#8217;s static comps, on a shared helper that handles resizing, HiDPI, off-screen pausing, and reduced motion.</li>
-            <li>Built a <a href="campaign-ctas/">campaign CTA plugin</a> with category and site-wide fallbacks and a <a href="read-next-card/">related-post card plugin</a>, both still in use on the Mendix blog years later.</li>
-            <li>Built Segment-based audience personalization and implemented Google Tag Manager and UTM tracking across the marketing site.</li>
-            <li>Improved performance, Core Web Vitals, SEO, and accessibility, and led a site-wide update to meet the EAA using WCAG guidance.</li>
-            <li>Maintained the custom WordPress theme, ran the build and deployment pipeline, site releases, and code reviews, and mentored junior developers.</li>
-          </ul></div>
-      </div>
-      <div class="job">
-        <div class="when">2014 – 2016</div>
-        <div><h3>Frontend Developer</h3><p class="co">CloudKid</p>
-          <ul>
-            <li>Developed HTML5 games and web content for PBS Kids, Sesame Street, and Random House, integrating design, animation, interfaces, and sound.</li>
-            <li>Pitched and programmed <a href="hals-big-dig/">Hal's Big Dig</a> for the launch of PBS KIDS' <em>Nature Cat</em>, which is still live on pbskids.org.</li>
-            <li>Contributed to the open-source SpringRoll game framework.</li>
-          </ul></div>
-      </div>
-      <div class="job">
-        <div class="when">2011 – 2013</div>
-        <div><h3>Junior Developer</h3><p class="co">Ham in the Fridge</p>
-          <ul><li>Built web and mobile games in Flash and Unity, plus websites and interactive trade show experiences.</li></ul></div>
-      </div>
-      <div class="job">
-        <div class="when">Education</div>
-        <div><h3>BFA, Web and Multimedia Environments</h3><p class="co">Minneapolis College of Art and Design</p><p class="edu-note">Hey! Some of my animation and installation work is still on <a href="https://vimeo.com/matteszk" target="_blank" rel="noopener">Vimeo ↗</a>.</p></div>
-      </div>
+    <div class="leaf"><span class="vertical" aria-hidden="true">The portfolio of Matthew Szklarz</span>
+      <section id="skills" aria-labelledby="skills-title">
+       <h3 id="skills-title">Skills</h3>
+       <dl class="skills">
+        <div><dt>Frontend development</dt><dd>Responsive layouts with HTML, CSS, Sass, JavaScript and React</dd></div>
+        <div><dt>Animation and interaction</dt><dd>Canvas games, particle systems and CSS animation</dd></div>
+        <div><dt>WordPress development</dt><dd>Custom themes, blocks and plugins with PHP and Advanced Custom Fields</dd></div>
+        <div><dt>Accessibility and performance</dt><dd>Reduced motion, WCAG accessibility reviews and Core Web Vitals</dd></div>
+       </dl>
+      </section>
+      <div class="folio"><span>4</span></div>
     </div>
+   </div>
   </section>
+ </div>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Matthew Szklarz</span>
-    <span><a href="mailto:mszklarz@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/matthew-szklarz">LinkedIn</a> · <a href="https://github.com/matteszk">GitHub</a></span>
-  </div>
+<footer class="end">
+ <span>© 2026 Matthew Szklarz</span>
+ <div class="contact-links">
+  <a href="https://github.com/matteszk">GitHub</a>
+  <a href="https://www.linkedin.com/in/matthew-szklarz">LinkedIn</a>
+  <a href="/work/Matthew-Szklarz-Resume.pdf" download>Download résumé</a>
+  <a href="mailto:mszklarz@gmail.com">Email</a>
+ </div>
 </footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="hero.js" defer></script>
-</body>
-</html>
+</div>
+<script src="/intro/three.min.js" defer></script>
+<script src="manual/pair.js" defer></script>
+<script src="manual/sky.js" defer></script>
+<script src="manual/hero.js" defer></script>
+</body></html>

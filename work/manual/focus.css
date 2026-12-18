@@ -1,0 +1,9 @@
+:root{--gold:#ffcc61;--link-hover:#8733a8}
+.blue{--link-hover:#0063b6}
+.green{--link-hover:#007055}
+.red{--link-hover:#b3203e}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.manual :focus-visible{outline-offset:2px}
+.skip:focus{position:absolute;top:9px;left:4%;z-index:9;padding:.45rem .25rem;font:500 1rem/1.2 Cabin,sans-serif;color:white}
+/* Give the skip link the first header slot without moving the tab order. */
+.skip:focus ~ .frame header .play,.skip:focus ~ .site-header .play{opacity:0;pointer-events:none}
