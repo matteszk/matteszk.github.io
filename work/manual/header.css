@@ -4,7 +4,7 @@
 .site-header nav{
  display:flex;align-items:center;justify-content:space-between;
  height:4.45cqw;min-height:60px;padding:0 2.7% 0 3.05%;
- font:500 clamp(16px,1.425cqw,31px)/normal Cabin,sans-serif;letter-spacing:.02em;
+ font:500 clamp(16px,1.425cqw,31px)/normal var(--reading);letter-spacing:.02em;
  filter:drop-shadow(0 2px 2px #10081994)
 }
 .site-header a{

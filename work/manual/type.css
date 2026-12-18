@@ -4,4 +4,8 @@
 @font-face{font-family:Manual;src:url(BarlowCondensed-Medium.ttf) format('truetype');font-weight:500;font-display:swap}
 @font-face{font-family:Manual;src:url(BarlowCondensed-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
 @font-face{font-family:Cabin;src:url(Cabin.ttf) format('truetype');font-weight:400 700;font-display:swap}
-:root{--display:"Times New Roman",serif}
+:root{
+ --display:"Times New Roman",serif;
+ --heading:Manual,Cabin,sans-serif;
+ --reading:Cabin,sans-serif
+}

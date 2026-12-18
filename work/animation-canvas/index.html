@@ -9,13 +9,15 @@
 <meta property="og:description" content="Canvas animations for the mendix.com homepage, rebuilt as live demos with an open-source helper library.">
 <meta property="og:image" content="https://matthewszklarz.com/work/animation-canvas/og.jpg">
 <meta name="theme-color" content="#1c1820">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/work/manual/apple.svg">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/work/manual/apple.svg?v=2c69dc94dc">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 
 
+<link rel="stylesheet" href="../manual/booklet.css">
 <link rel="stylesheet" href="../manual/study.css">
+<script src="../manual/reel.js" defer></script>
 </head>
 <body class="case blue animation-canvas">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +29,7 @@
  </nav>
 </header>
 
-<main id="main" class="manual"><div class="masthead"><h1>Mendix storytelling animations</h1></div><article><span class="vertical" aria-hidden="true">The portfolio of Matthew Szklarz</span><div class="feature"><p class="lead">The design team handed me static comps for the 2025 mendix.com homepage. I pitched motion for them, then built it: a set of canvas animations, all running on one small helper I wrote to handle the plumbing.</p>
+<main id="main" class="manual"><div class="masthead"><h1>Mendix storytelling animations</h1></div><article><span class="vertical" aria-hidden="true">The Portfolio of Szklarz: Ocarina of Time Off</span><div class="feature"><p class="lead">The design team handed me static comps for the 2025 mendix.com homepage. I pitched motion for them, then built it: a set of canvas animations, all running on one small helper I wrote to handle the plumbing.</p>
 
     <figure class="reel">
       <video controls src="video/montage.mp4" poster="video/montage.jpg" muted loop playsinline preload="metadata" aria-label="Montage of the animations on mendix.com: the homepage hero, partners, integrations, analyst report and customer stories sections"></video>
@@ -116,10 +118,7 @@
         <div><dt>Built with</dt><dd>JavaScript, Canvas 2D</dd></div>
         <div><dt>Now</dt><dd>Open-source library with live demos</dd></div>
       </dl></section></article></main>
-<script>{const rm=matchMedia('(prefers-reduced-motion: reduce)'),vs=[...document.querySelectorAll('.feature video')];
- const set=()=>vs.forEach(v=>{if(rm.matches){v.pause();v.removeAttribute('autoplay')}else v.play().catch(()=>{})});set();rm.addEventListener('change',set);
- // only play what's on screen
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(rm.matches)return;e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()}));vs.forEach(v=>io.observe(v))}</script>
+
 
 <footer class="end">
  <span>© 2026 Matthew Szklarz</span>

@@ -9,13 +9,15 @@
 <meta property="og:description" content="A fast arcade fossil dig for PBS KIDS' Nature Cat: concept and programming.">
 <meta property="og:image" content="https://matthewszklarz.com/work/hals-big-dig/poster.jpg">
 <meta name="theme-color" content="#1c1820">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/work/manual/apple.svg">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/work/manual/apple.svg?v=2c69dc94dc">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 
 
+<link rel="stylesheet" href="../manual/booklet.css">
 <link rel="stylesheet" href="../manual/study.css">
+<script src="../manual/reel.js" defer></script>
 </head>
 <body class="case green hals-big-dig">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,10 +29,10 @@
  </nav>
 </header>
 
-<main id="main" class="manual"><div class="masthead"><h1>Hal's Big Dig</h1></div><article><span class="vertical" aria-hidden="true">The portfolio of Matthew Szklarz</span><div class="feature"><p class="lead">A fast, arcade-style fossil dig for PBS KIDS' <em>Nature Cat</em>. Tap to dig, let the power-ups go off, and bring your finds home to build dinosaur skeletons in Hal's Dog House.</p>
+<main id="main" class="manual"><div class="masthead"><h1>Hal's Big Dig</h1></div><article><span class="vertical" aria-hidden="true">The Portfolio of Szklarz: Ocarina of Time Off</span><div class="feature"><p class="lead">A fast, arcade-style fossil dig for PBS KIDS' <em>Nature Cat</em>. Tap to dig, let the power-ups go off, and bring your finds home to build dinosaur skeletons in Hal's Dog House.</p>
 
     <div class="reel">
-      <video id="reel" src="reel.mp4" poster="poster.jpg" controls autoplay muted playsinline loop preload="auto"
+      <video id="reel" src="reel.mp4" poster="poster.jpg" controls muted playsinline loop preload="auto"
         aria-label="Gameplay reel of Hal's Big Dig: digging grids, power-ups, and assembling fossils in the Dog House"></video>
       <p>Gameplay reel: digging, power-ups, the Dog House trophy room, and fossil assembly.</p>
       <div class="links">
@@ -103,11 +105,6 @@
   <a href="mailto:mszklarz@gmail.com">Email</a>
  </div>
 </footer>
-<script>
-// The reel autoplays muted on a loop, except for visitors who prefer reduced motion:
-// they get the poster frame and can press play themselves.
-(function(){var v=document.getElementById('reel');if(!v)return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.currentTime=0;}})();
-</script>
+
 </body>
 </html>

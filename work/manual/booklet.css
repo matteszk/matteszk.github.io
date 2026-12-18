@@ -1,0 +1,23 @@
+@import url("type.css");
+@import url("header.css");
+@import url("margin.css");
+@import url("focus.css");
+@import url("footer.css");
+:root{background:#000}
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+}
+:root{--paper:#fffcf8;--ink:#161623;--link:#66307a;--title:#5b336b;--edge:#977998;--grain:url('paper.webp');--rock:url("marble.webp")}
+.blue{--title:#244872;--edge:#7c9aba;--link:#16497a}
+.red{--title:#752e35;--edge:#bd818a;--link:#7b1d2a}
+.green{--title:#315842;--edge:#7c9e8b;--link:#1a5546}
+
+*{box-sizing:border-box}
+body{position:relative;margin:0 auto;max-width:80rem;background:#000;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.manual a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.17em}
+.manual a:not(.primary,.film-cover):hover:not(:focus-visible){color:var(--link-hover);text-decoration-thickness:2px}
+
+/* Section labels use one style on the index and in the case studies. */
+.about h3,.case h2{display:flex;align-items:center;gap:.65em;color:var(--title);font:700 clamp(1.6rem,2.4cqw,1.93rem)/1.14 var(--heading);letter-spacing:.003em;margin:0 0 .6em}
+.about h3::after,.case h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#8f899574,#aca7a84d);min-width:1.3rem}

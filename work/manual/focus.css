@@ -4,6 +4,8 @@
 .red{--link-hover:#b3203e}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .manual :focus-visible{outline-offset:2px}
-.skip:focus{position:absolute;top:9px;left:4%;z-index:9;padding:.45rem .25rem;font:500 1rem/1.2 Cabin,sans-serif;color:white}
-/* Give the skip link the first header slot without moving the tab order. */
-.skip:focus ~ .frame header .play,.skip:focus ~ .site-header .play{opacity:0;pointer-events:none}
+.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.skip:focus{position:absolute;top:9px;left:4%;z-index:9;padding:.45rem .25rem;font:500 1rem/1.2 var(--reading);color:white}
+/* Let Tab move directly from Skip to the first nav link while they share a slot. */
+.skip:focus ~ .frame .site-header nav>a:first-child,
+.skip:focus ~ .site-header nav>a:first-child{opacity:0;pointer-events:none}

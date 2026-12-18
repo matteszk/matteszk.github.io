@@ -1,6 +1,7 @@
 .title-shot a {display:block}
 .press-start .title-shot a:focus-visible {outline-offset:3px}
-.press-start .narrative h2 {scroll-margin-top:1.2rem}
+#original {position:relative}
+#film-description {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
 .speed {display:flex;align-items:center;justify-content:center;min-height:44px;gap:.55em;width:fit-content;margin:.25rem auto 0;font-size:1rem;color:var(--link);cursor:pointer}
 .speed input {margin:0;inline-size:1.1rem;block-size:1.1rem;accent-color:var(--title)}
 .speed:hover {color:var(--link-hover)}

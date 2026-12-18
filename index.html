@@ -8,7 +8,7 @@
 <meta property="og:title" content="Matthew Szklarz — Frontend Developer">
 <meta property="og:description" content="WordPress and frontend developer. Press start.">
 <meta name="theme-color" content="#1c1820">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/work/manual/apple.svg">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/work/manual/apple.svg?v=2c69dc94dc">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script>
@@ -17,11 +17,11 @@
       !['#play', '#dev'].includes(location.hash)) location.replace('/work/');
 </script>
 <link rel="stylesheet" href="/work/manual/type.css">
+<link rel="stylesheet" href="/work/manual/focus.css">
 <style>
-  :root { --gold:#ffcc61 }
   * { box-sizing: border-box }
   html,body { margin: 0; height: 100%; overflow: hidden; color: #fff3d7; background: #000 }
-  body { font: 16px Cabin, sans-serif; width: 100%; max-width:80rem; margin-inline:auto; position:relative; container-type:size }
+  body { font: 16px var(--reading); width: 100%; max-width:80rem; margin-inline:auto; position:relative; container-type:size }
   main { position:relative; height:100%; overflow:hidden }
   [hidden] { display: none !important }
   #start { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
@@ -42,11 +42,12 @@
   .running #prompt { animation: pulse 1.7s ease-in-out infinite alternate }
   @keyframes pulse { to { opacity: .72 } }
   #start:focus-visible { outline: none }
-  button:focus-visible, a:focus-visible, #start:focus-visible #prompt { outline: 3px solid var(--gold); outline-offset: 3px }
+  #start:focus-visible #prompt { outline: 3px solid var(--gold); outline-offset: 3px }
   button, nav a { background: #0c0915b8; color: #fff3d7; border: 1px solid #f6ddb861; border-radius: 3px;
-    padding: 0 12px; min-height: 44px; font: bold clamp(11px,1.27cqw,14px) Cabin,sans-serif; letter-spacing: .055em;
+    padding: 0 12px; min-height: 44px; font: bold clamp(11px,1.27cqw,14px) var(--reading); letter-spacing: .055em;
     cursor: pointer; text-decoration: none; text-transform: uppercase; display: inline-flex; align-items: center }
-  button:hover:not(:focus-visible), nav a:hover:not(:focus-visible) { background: #241731; color: var(--gold) }
+  button:hover:not(:focus-visible) { background: #241731; color: var(--gold) }
+  nav a:hover:not(:focus-visible) { color: var(--gold); text-decoration: underline }
   #start:focus-visible #prompt { animation: none }
   nav, #tools, #scenes { display: flex; gap: 6px; align-items: center }
   nav { position: absolute; left: max(14px,env(safe-area-inset-left)); right: max(14px,env(safe-area-inset-right));
@@ -54,7 +55,7 @@
   nav a, button { pointer-events: auto }
   #scenes { position: absolute; top: max(70px,env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); background: #0c0915be; white-space: nowrap }
   #scenes button { min-width: 44px; justify-content: center }
-  #status { font: 500 13px Cabin,sans-serif }
+  #status { font: 500 13px var(--reading) }
   #prev::before, #next::before { content: ""; border: .46em solid transparent; border-left: .72em solid currentColor; border-right: 0 }
   #prev::before { transform: rotate(180deg) }
   .links { position: absolute; bottom: 0; padding: 5px; background: #000; text-align: center; width: 100%; font-size: 14px }

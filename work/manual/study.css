@@ -1,29 +1,10 @@
-@import url("type.css");
-@import url("header.css");
-@import url("margin.css");
-@import url("focus.css");
-@import url("footer.css");
-:root{background:#000}
-@media (prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
-}
-:root{--paper:#fffcf8;--ink:#161623;--line:#9c9199;--muted:#45374d;--link:#66307a;--title:#5b336b;--edge:#977998;--golden:#fff4c6;--grain:url('paper.webp');--rock:url("marble.webp")}
-.blue{--title:#244872;--edge:#7c9aba;--link:#16497a}
-.red{--title:#752e35;--edge:#bd818a;--link:#7b1d2a}
-.green{--title:#315842;--edge:#7c9e8b;--link:#1a5546}
 /* One chapter at a time. The paper and chapter colors carry over from the index. */
-*{box-sizing:border-box}
-body{margin:0 auto;max-width:80rem;container-type:inline-size;background:#000;color:var(--ink);font:400 1.125rem/1.62 Cabin,sans-serif;-webkit-font-smoothing:antialiased}
+body{container-type:inline-size;color:var(--ink);font:400 1.125rem/1.62 var(--reading)}
 h1,h2,p,figure,dl,dd{margin:0}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.17em}
-a:hover{text-decoration-thickness:2px}
-.manual a:not(.primary,.film-cover):hover:not(:focus-visible){color:var(--link-hover)}
 button{font:inherit;cursor:pointer}
 code{font:inherit;font-weight:600;overflow-wrap:anywhere}
-video::cue{font-family:Cabin,sans-serif}
+video::cue{font-family:var(--reading)}
 video,img,canvas{display:block;width:100%;height:auto}
-[hidden]{display:none!important}
-.skip:not(:focus){position:absolute;left:-9999px}
 .manual{--copy:40rem;--media:49rem;--space:clamp(1.75rem,3.25cqw,2.75rem);
  background:linear-gradient(#fffcf9ad,#fffcf9ad),var(--grain),var(--paper);background-blend-mode:normal,multiply,normal}
 .masthead{color:#fff9e8;background:linear-gradient(100deg,#150c1c3d,#25172c1a,#140f193d),var(--rock) center/cover,var(--title);
@@ -32,23 +13,21 @@ video,img,canvas{display:block;width:100%;height:auto}
 article{position:relative;--rail-width:4.1cqw;padding:clamp(1.55rem,3cqw,2.55rem) max(5.5%,1.25rem) clamp(3rem,6cqw,5rem)}
 article .vertical{justify-content:flex-end;padding-bottom:.85em}
 .feature{max-width:var(--media);margin-inline:auto}
-.lead{font-size:clamp(1.17rem,1.85cqw,1.45rem);line-height:1.39;letter-spacing:-.01em;max-width:41rem;margin:0 auto clamp(1.38rem,2.3cqw,1.9rem);text-wrap:pretty}
-.feature .lead{text-align:center;text-wrap:balance}
-.press-start .lead{font:inherit;letter-spacing:normal}
-figure img,.reel>img,video,.stage canvas,.panels img,.video{box-shadow:0 0 0 1px #22153024}
+/* The lead changes alignment and spacing only. It is ordinary body copy. */
+.lead{max-width:var(--copy);margin:0 auto clamp(1.38rem,2.3cqw,1.9rem);text-align:center;text-wrap:balance}
+figure img,.reel>img,video,.stage canvas,.video{box-shadow:0 0 0 1px #22153024}
 video,.video{background:#13111a}
-figcaption,.caption,.reel>p,.sources{font-size:.92rem;line-height:1.4;color:#565060;text-align:center;margin-top:.7rem;text-wrap:pretty}
-.links,.sources{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.45rem 1.4rem}
+figcaption,.caption,.reel>p{font-size:.92rem;line-height:1.4;color:#565060;text-align:center;margin-top:.7rem;text-wrap:pretty}
+.links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.45rem 1.4rem}
 .links{margin-top:1rem}
-.btn{font:600 1rem/1.2 Cabin,sans-serif;display:inline-flex;align-items:center;min-height:42px}
-.btn.primary{font:700 1.125rem/1.1 Manual,sans-serif;padding:.5em 1.13em .56em;border-radius:.64em;color:#261d26;text-decoration:none;
+.btn{font:600 1rem/1.2 var(--reading);display:inline-flex;align-items:center;min-height:42px}
+.btn.primary{font:700 1.125rem/1.1 var(--heading);padding:.5em 1.13em .56em;border-radius:.64em;color:#261d26;text-decoration:none;
  background:#f4d98e;box-shadow:inset 0 1px 1px #fff6cb,0 1px 1px #432f2360;border:1px solid #a57c485c}
 .btn.primary:hover:not(:focus-visible){color:#21182d;background:var(--gold)}
 /* Narrative text stays narrow. Figures can use the full media width. */
 .narrative,.credits{max-width:var(--copy);margin:0 auto}
-.narrative section,.credits{margin-top:var(--space);display:flow-root}
-h2{display:flex;align-items:center;gap:.65em;color:var(--title);font:700 clamp(1.6rem,2.4cqw,1.93rem)/1.14 Manual,sans-serif;letter-spacing:.003em;margin-bottom:.6em}
-h2:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#8f899574,#aca7a84d);min-width:1.3rem}
+.narrative section{margin-top:var(--space);display:flow-root}
+.narrative h2{scroll-margin-top:1.2rem}
 .narrative p,.narrative li{text-wrap:pretty}
 .narrative p+p{margin-top:1.02em}
 .narrative ul,.narrative ol{margin:1rem 0;padding-left:1.35rem}
@@ -56,35 +35,21 @@ h2:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#8f899574
 .narrative li+li{margin-top:.55em}
 .narrative li::marker{color:var(--title);font-weight:700}
 .narrative .note{margin:1.3em 0;padding:.12em 0 .15em 1em;border-left:3px solid var(--edge);font:italic 1.23rem/1.5 var(--display);color:var(--title)}
-.narrative figure,.pair,.panels{margin:1.55rem 0}
+.narrative figure,.pair{margin:1.55rem 0}
 .narrative figure:last-child,.narrative .pair:last-child{margin-bottom:0}
-.pair,.panels{display:flex;flex-direction:column;gap:1.75rem}
-.panels{gap:1.2rem}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:1.75rem}
 .pair figure{margin:0}
-.narrative .coinshot{margin-bottom:0}
 @media(min-width:58rem){
- .narrative :is(.pair,.panels,.stage,section>figure:not(.coinshot)){margin-inline:calc((var(--copy) - var(--media))/2)}
+ .narrative :is(.pair,section>figure:not(.coinshot)){margin-inline:calc((var(--copy) - var(--media))/2)}
 }
 .credits{padding-top:1.9rem;border-top:1px solid #32244238;margin-top:3.25rem}
-.credits h2{font-size:1.4rem}
-.credits h2:after{content:none}
+.case .credits h2{font-size:1.4rem}
+.case .credits h2::after{content:none}
 .facts{font-size:1rem;line-height:1.5}
 .facts div+div{margin-top:.8em}
 .facts dt{font-weight:650;color:#494154}
 .facts dd{overflow-wrap:anywhere}
-/* Film chapters share one timeline. */
-.edition{font:700 1.2rem/1.2 Manual,sans-serif;color:var(--title);text-align:center;margin:0 0 .62rem}
-#original{position:relative}
-.press-start .credits+section{border-top:1px solid #32244238;padding-top:2rem}
-#original figcaption,#film-description{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-.chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:.5rem}
-.chapters button{text-align:center;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 .35em;color:#463d4e;font:600 1rem/1.3 Cabin,sans-serif;min-height:44px;background:none;border:0;border-top:3px solid #d8d3d8;padding:.55rem .25rem}
-.chapters span{font:500 .91rem/1.35 Manual,sans-serif;font-variant-numeric:tabular-nums;color:#665d70}
-.chapters button[aria-current]{color:var(--title);border-color:currentColor}
-.chapters button:hover:not(:focus-visible){background:var(--gold);color:#201824;border-color:#201824}
-.chapters button:is([aria-current],:hover:not(:focus-visible)) span{color:inherit}
-.reel .sources{font-size:.91rem;margin-top:.25rem}
-.sources a{color:#5c5266}
+.narrative .coinshot{margin-bottom:0}
 .animation-canvas video{aspect-ratio:2940/1744}
 .stage canvas{background:#1e1b26;touch-action:pan-y pinch-zoom}
 .stage .tall{height:clamp(280px,39cqw,420px)}
@@ -99,25 +64,12 @@ h2:after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#8f899574
 .manual .film-cover:focus-visible{outline-offset:-4px}
 @media(max-width:44rem){
  .vertical{display:none}
- .edition{text-align:left}
- .feature .lead{text-align:left;text-wrap:pretty}
+ .lead{text-align:left;text-wrap:pretty}
  .masthead h1{font-size:clamp(1.5rem,6.8cqw,1.9rem);padding-block:.75em .83em}
- .chapters{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:.12rem}
- .chapters button{font-size:.93rem}
- .chapters button{padding-inline:0}
  .credits{margin-top:2.5rem}
- .links,.sources{column-gap:1.15rem}
- .reel .sources{font-size:.86rem}
+ .links{column-gap:1.15rem}
  .narrative .note{font-size:1.15rem}
 }
 @media(max-width:32.5rem){
- .lead{font-size:1.13rem}
- body{font-size:1.0625rem}
- .narrative p,.press-start .lead{line-height:1.55}
- .chapters button{font-size:.9rem}
-}
-@media(max-width:370px){
- .chapters button{display:block}
- .chapters span{display:block}
- .sources{column-gap:.66rem}
+ body{font-size:1.0625rem;line-height:1.55}
 }
