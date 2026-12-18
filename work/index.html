@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#180f1d">
 <title>Work — Matthew Szklarz</title>
-<link rel="icon" href="manual/apple.svg">
-<link rel="stylesheet" href="manual/hero.css?v=a2957ea153"><link rel="stylesheet" href="manual/pages.css">
-<link rel="stylesheet" href="manual/journey.css?v=a0be7e8c1b">
+<link rel="icon" href="manual/apple.svg?v=2c69dc94dc">
+<link rel="stylesheet" href="manual/hero.css?v=a024dfa9a4"><link rel="stylesheet" href="manual/pages.css">
+<link rel="stylesheet" href="manual/journey.css?v=type1">
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -20,7 +20,7 @@
 </header>
 <main id="main">
  <section class="hero" aria-labelledby="profile">
-  <div class="scene" id="scene">
+  <div class="scene" id="scene" data-render-width="720">
    <canvas id="valley" role="img" aria-label="Two black goats on the hill above a Transylvanian village and Bran Castle."></canvas>
    <canvas class="air" aria-hidden="true"></canvas>
    <div id="stage" class="stage" role="group" aria-label="An adult goat and a kid in the meadow">
@@ -42,7 +42,7 @@
    </nav>
   </div>
   <div class="controls" hidden>
-   <button class="feed" type="button"><img src="manual/apple.svg" width="24" height="24" alt="" draggable="false"><span>Feed an apple</span></button>
+   <button class="feed" type="button"><img src="manual/apple.svg?v=2c69dc94dc" width="24" height="24" alt="" draggable="false"><span>Feed an apple</span></button>
    <button type="button" class="follow" hidden aria-controls="journey">
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2h2v20h-2z" fill="#dab078" stroke="#492c21"/><path d="M3 4h14l5 4-5 4H3z" fill="#ebbb67" stroke="#44242c" stroke-width="1.4"/><path d="M16 13H5l-4 3.5L5 20h11z" fill="#bf7945" stroke="#44242c" stroke-width="1.4"/><path d="M5 6h11l2 1.4" fill="none" stroke="#fff7ce" stroke-width="1.5"/></svg>
     <span>Follow the goats</span>
@@ -54,7 +54,10 @@
      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4L4 12l8 8M4 12h16"/></svg>
      <span>Back to the hill</span>
     </button>
-    <button class="time" type="button"><span>Pause</span></button>
+    <button class="time" type="button">
+     <svg class="replay-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8.2 8.2 0 1 0-.6 6M20 4v6h-6"/></svg>
+     <span>Pause</span>
+    </button>
    </div>
   </div>
   <span class="sr trip-status" role="status"></span>
@@ -65,7 +68,7 @@
    <div class="masthead"><h2 id="work-title">Selected work</h2></div>
    <div class="fold works">
     <div class="leaf"><span class="vertical" aria-hidden="true">The portfolio of Matthew Szklarz</span>
-      <article class="entry major press-start"><h3 class="bar"><a href="press-start/">Press Start</a></h3><div class="inner"><span class="spot art-kid" aria-hidden="true"><img src="/work/manual/kid-ink.webp" alt="" width="565" height="565"></span><div class="details"><p class="credit">Personal project · Three.js</p><p>Watch both versions of my title screen, from a lone goat crossing the moon to a pair racing through Transylvania.</p></div></div></article>
+      <article class="entry major press-start"><h3 class="bar"><a href="press-start/">Press Start</a></h3><div class="inner"><span class="spot art-kid" aria-hidden="true"><img src="/work/manual/kid-ink.webp" alt="" width="565" height="565"></span><div class="details"><p class="credit">Personal project · Three.js</p><p>I gave my portfolio a Nintendo&nbsp;64–style title screen. My first project after a break, inspired by my favorite hero, who took seven years off and came back just fine.</p></div></div></article>
 <article class="entry minor animation-canvas"><h3 class="bar"><a href="animation-canvas/">Mendix storytelling animations</a></h3><div class="inner"><img class="shot" src="images/animation-canvas-card.jpg" alt="" loading="lazy"><div class="details"><p class="credit">Mendix · Canvas</p><p>I turned static homepage designs into interactive animations. Try steering the star field or explore the code behind the demos.</p></div></div></article>
 <article class="entry minor campaign-ctas"><h3 class="bar"><a href="campaign-ctas/">Campaign CTAs</a></h3><div class="inner"><img class="shot" src="images/campaign-ctas-card.jpg" alt="" loading="lazy"><div class="details"><p class="credit">Mendix · WordPress</p><p>A campaign can appear on hundreds of posts. I built a plugin so editors could update the banner in one place.</p></div></div></article>
       <div class="folio"><span>1</span></div>
@@ -119,10 +122,10 @@
 </footer>
 </div>
 <script src="manual/hero-input.js?v=motion1" defer></script>
-<script src="manual/sky.js?v=58e9f33aba" defer></script>
+<script src="manual/sky.js?v=36d92eb34e" defer></script>
 <script src="/intro/three.min.js" defer></script>
 <script src="manual/pair.js" defer></script>
-<script src="manual/village.js?v=9693b89a92" defer></script>
-<script src="manual/hero.js?v=e8c280dfe2" defer></script>
+<script src="manual/village.js?v=809cb98c3d" defer></script>
+<script src="manual/hero.js?v=4614a561d1" defer></script>
 <script src="manual/journey.js?v=6b8407a1f9" defer></script>
 </body></html>

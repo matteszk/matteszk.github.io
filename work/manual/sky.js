@@ -14,7 +14,11 @@
  const ridge=[[303,0],[245,99],[205,151],[421,190],[520,206],[685,204],[923,249],[1102,220],[1141,202],[1176,212],[1313,216],[1512,261],[1623,226],[1696,170],[1773,116],[1843,164],[1928,102],[1995,62],[2041,12]]
  sky.style.clipPath='polygon('+ridge.map(([x,y])=>100*x/W+'% '+100*y/H+'%').join(',')+')'
  sky.style.height=100*H/770+'%'
- canvas.width=W;canvas.height=H
+ function sizeTrail(){
+   canvas.width=Number(scene.dataset.renderWidth);canvas.height=Math.round(canvas.width*H/W)
+   ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
+ }
+ sizeTrail()
  const rand=(a,b)=>a+(b-a)*Math.random()
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
  let wishes=[],frame=0

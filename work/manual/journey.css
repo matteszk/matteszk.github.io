@@ -11,7 +11,9 @@
 .travel button:hover{color:var(--gold)}
 .time::before{content:'';height:.87em;width:.28em;border-inline:.24em solid}
 .paused .time::before{height:0;width:0;border:solid transparent;border-width:.48em 0 .48em .76em;border-left-color:var(--gold)}
-.arrived .time::before{content:'↻';height:auto;width:auto;border:none;font:1.5em/1 system-ui}
+.arrived .time::before{display:none}
+.travel .replay-icon{display:none;width:1.2em;height:1.2em}
+.arrived .time .replay-icon{display:block}
 .touring .journey{opacity:1;visibility:visible;pointer-events:auto}
 .hero:not(.touring) .travel{display:none}
 .touring .controls{visibility:hidden}

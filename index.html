@@ -16,11 +16,12 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches &&
       !['#play', '#dev'].includes(location.hash)) location.replace('/work/');
 </script>
+<link rel="stylesheet" href="/work/manual/type.css">
 <style>
   :root { --gold:#ffcc61 }
   * { box-sizing: border-box }
   html,body { margin: 0; height: 100%; overflow: hidden; color: #fff3d7; background: #000 }
-  body { font: 16px Georgia, serif; width: 100%; max-width:80rem; margin-inline:auto; position:relative; container-type:size }
+  body { font: 16px Cabin, sans-serif; width: 100%; max-width:80rem; margin-inline:auto; position:relative; container-type:size }
   main { position:relative; height:100%; overflow:hidden }
   [hidden] { display: none !important }
   #start { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
@@ -35,7 +36,7 @@
   .ready #movie, .ready #brand { visibility: visible }
   .ready #poster, .ready #nameplate, .clean .logo { display: none }
   #prompt { position: absolute; bottom: max(5%,env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
-    white-space: nowrap; color: #ff604a; font: bold clamp(22px,4.7vh,56px) Georgia,serif; letter-spacing: .14em;
+    white-space: nowrap; color: #ff604a; font: bold clamp(22px,4.7vh,56px) var(--display); letter-spacing: .14em;
     text-shadow: 0 2px 0 #8d1725,0 0 3px #150817,0 2px 9px #150817;
     -webkit-text-stroke: .02em #620e18; padding: .27em .4em }
   .running #prompt { animation: pulse 1.7s ease-in-out infinite alternate }
@@ -43,7 +44,7 @@
   #start:focus-visible { outline: none }
   button:focus-visible, a:focus-visible, #start:focus-visible #prompt { outline: 3px solid var(--gold); outline-offset: 3px }
   button, nav a { background: #0c0915b8; color: #fff3d7; border: 1px solid #f6ddb861; border-radius: 3px;
-    padding: 0 12px; min-height: 44px; font: bold clamp(11px,1.27cqw,14px) ui-monospace,monospace; letter-spacing: .055em;
+    padding: 0 12px; min-height: 44px; font: bold clamp(11px,1.27cqw,14px) Cabin,sans-serif; letter-spacing: .055em;
     cursor: pointer; text-decoration: none; text-transform: uppercase; display: inline-flex; align-items: center }
   button:hover:not(:focus-visible), nav a:hover:not(:focus-visible) { background: #241731; color: var(--gold) }
   #start:focus-visible #prompt { animation: none }
@@ -53,7 +54,9 @@
   nav a, button { pointer-events: auto }
   #scenes { position: absolute; top: max(70px,env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); background: #0c0915be; white-space: nowrap }
   #scenes button { min-width: 44px; justify-content: center }
-  #status { font: 13px monospace }
+  #status { font: 500 13px Cabin,sans-serif }
+  #prev::before, #next::before { content: ""; border: .46em solid transparent; border-left: .72em solid currentColor; border-right: 0 }
+  #prev::before { transform: rotate(180deg) }
   .links { position: absolute; bottom: 0; padding: 5px; background: #000; text-align: center; width: 100%; font-size: 14px }
   .links a { color: #fff3d7 }
   .ready .links { display: none }
@@ -91,9 +94,9 @@
     </div>
   </nav>
   <div id="scenes" hidden>
-    <button id="prev" aria-label="Previous scene">◀</button>
+    <button id="prev" aria-label="Previous scene"></button>
     <span id="status"></span>
-    <button id="next" aria-label="Next scene">▶</button>
+    <button id="next" aria-label="Next scene"></button>
     <button id="logo" aria-pressed="true">Logo</button>
   </div>
   <div class="links"><a href="https://www.linkedin.com/in/matthew-szklarz">LinkedIn</a> ·

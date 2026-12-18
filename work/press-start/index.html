@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Press Start — Matthew Szklarz, Frontend Developer</title>
-<meta name="description" content="Watch the original 56-second Press Start film and see how a lone goat on a moonlit ridge became a pair racing through Transylvania.">
+<meta name="description" content="A Nintendo 64–inspired title screen for my portfolio, starring two black goats, an enormous moon and a few unusually important apples.">
 <meta property="og:title" content="Press Start — Matthew Szklarz">
-<meta property="og:description" content="A late-90s-style 3D title screen for my portfolio, art-directed with an AI collaborator.">
-<meta property="og:image" content="https://matthewszklarz.com/work/press-start/press-start-original.jpg">
+<meta property="og:description" content="A moonlit ride through Transylvania, two black goats and a title screen you can skip in a single tap.">
+<meta property="og:image" content="https://matthewszklarz.com/work/images/press-start.webp">
 <meta name="theme-color" content="#1c1820">
-<link rel="icon" type="image/svg+xml" sizes="any" href="/work/manual/apple.svg">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/work/manual/apple.svg?v=2c69dc94dc">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-
-
-
 <link rel="stylesheet" href="../manual/study.css">
+<link rel="stylesheet" href="press-start.css">
 </head>
 <body class="case violet press-start">
 <a class="skip" href="#main">Skip to content</a>
@@ -27,113 +25,107 @@
  </nav>
 </header>
 
-<main id="main" class="manual"><div class="masthead"><h1>Press Start</h1></div><article><span class="vertical" aria-hidden="true">The portfolio of Matthew Szklarz</span><div class="feature"><p class="edition">The original title screen</p><p class="lead">The 3D title screen on the front of this site. A black goat roams a Carpathian landscape in an attract-mode loop until you press start, which takes you into the portfolio.</p>
-
-    <figure class="reel" id="original">
-      <figcaption>
-        <h2 id="reel-title">The original title screen</h2>
-        <span>6 shots &nbsp;·&nbsp; 0:56</span>
-      </figcaption>
-      <video id="archive" controls playsinline preload="none" poster="press-start-original.jpg" width="1280" height="720"
-             aria-labelledby="reel-title" aria-describedby="film-description">
-        <source src="press-start-original.mp4" type="video/mp4">
-        <track kind="captions" src="press-start-original.vtt" srclang="en" label="English">
-        <a href="press-start-original.mp4">Watch the original film</a>
-      </video>
-      <p id="film-description">A black goat crosses a moonlit ridge. The camera swings over the fields, then drops beside him as he runs past the village. He stops for an apple before heading into the mountains and past the castle.</p>
-      <div class="chapters" role="group" aria-label="Play from a scene" hidden>
-        <button type="button" data-start="0"><span>0:00</span>Ridge</button>
-        <button type="button" data-start="12"><span>0:12</span>Fields</button>
-        <button type="button" data-start="20"><span>0:20</span>Village</button>
-        <button type="button" data-start="28"><span>0:28</span>Apples</button>
-        <button type="button" data-start="40"><span>0:40</span>Mountains</button>
-        <button type="button" data-start="48"><span>0:48</span>Castle</button>
-      </div>
-      <p>The opening shot: the moon ridge.</p>
-      <p class="sources">
-        <a href="press-start-original.mp4" download>Download the film (11 MB)</a>
-        <a href="https://github.com/matteszk/matteszk.github.io/blob/e99b80408b8ac5163cef48d1ce92f82c4597a1bd/index.html">Original source</a>
-      </p>
-    </figure>
-    <script>
-      const film = document.querySelector('#archive');
-      const chapters = document.querySelector('.chapters');
-      const cues = Array.from(chapters.querySelectorAll('button'));
-      function markScene() {
-        const active = cues.filter(cue => Number(cue.dataset.start) <= film.currentTime).pop();
-        for (const cue of cues) {
-          if (cue === active) cue.setAttribute('aria-current', 'time');
-          else cue.removeAttribute('aria-current');
-        }
-      }
-      for (const cue of cues) {
-        cue.addEventListener('click', () => {
-          film.currentTime = Number(cue.dataset.start);
-          film.play().catch(() => film.focus());
-        });
-      }
-      film.addEventListener('timeupdate', markScene);
-      markScene();
-      chapters.hidden = false;
-    </script>
-  </div>
-
-  <div class="narrative"><section aria-labelledby="h-idea">
-      <h2 id="h-idea">The idea</h2>
-      <p>This was my first project after a break from work, and I wanted the front door of my portfolio to feel like turning on an old console: a looping film that plays until you press start. The look comes from the attract screens of late-90s 3D games, with soft, low-contrast textures and fog.</p>
-    </section>
-
-    <section aria-labelledby="h-ai">
-      <h2 id="h-ai">Directing an AI collaborator</h2>
-      <p>More and more roles ask developers to move fast with AI. I tend to get absorbed in the setup before the doing starts, so for Press Start, a personal project, I made myself jump straight into the doing (and the fun!), leaning into vibe coding: describe it, see it, react, repeat.</p>
-      <p>I built it with Claude, an AI model, and I want to be clear about who did what. I art-directed it: the concept, the scenes, the look and sound, and many rounds of revisions. The code is AI-written, by choice. I've hand-built games, Canvas animation and particle effects for years; this project was about practicing a different way to work.</p>
-      <p class="note">My job was the vision and the feedback loop: deciding what each shot should feel like, and pushing until it did.</p>
-      <p>It's both frustrating and refreshing to be in the director's chair! Every model, texture and sound is generated in code at runtime, so there are no image, model or audio files to lean on. Everything on screen had to be described, generated, looked at, and revised.</p>
-      <p>The surprise was how much I enjoy the other half: reverse-engineering what the AI wrote, figuring out how a shot or a sound actually works, and learning from code I didn't type.</p>
-    </section>
-
-    <section aria-labelledby="h-details">
-      <h2 id="h-details">Details</h2>
-      <ul>
-        <li><b>Sound is synced to motion.</b> Hoofbeats are synthesized per footfall and panned by where the goat is on screen. When he sleeps, one breathing animation drives both his body and his snore.</li>
-        <li><b>An original score</b> for cimbalom and an ocarina-style flute, generated with the Web Audio API. Sound stays off until the visitor turns it on.</li>
-        <li><b>No clipping.</b> Props near the goat's path are removed at load, so he never runs through trees, rocks or houses.</li>
-      </ul>
-    </section>
-
-    <section aria-labelledby="h-a11y">
-      <h2 id="h-a11y">Not everyone wants a film</h2>
-      <p>A 3D title screen is fun, but it shouldn't get in the way of anyone who just wants the portfolio:</p>
-      <ul>
-        <li><b>Press start</b> goes straight to this plain HTML portfolio, with no menu in between.</li>
-        <li>Visitors with <b>reduced motion</b> turned on are sent to the portfolio automatically.</li>
-        <li>The title screen works from the <b>keyboard</b>, with a visible gold focus outline, and Enter presses start.</li>
-        <li>If <b>WebGL</b> isn't available, a plain fallback page shows the same links.</li>
-      </ul>
-    </section>
-<section class="credits" aria-labelledby="credits"><h2 id="credits">Original project details</h2><dl class="facts">
-        <div><dt>Type</dt><dd>Personal project</dd></div>
-        <div><dt>My role</dt><dd>Concept, art direction</dd></div>
-        <div><dt>Code</dt><dd>Written by Claude, an AI model</dd></div>
-        <div><dt>Built with</dt><dd>three.js, Web Audio, Canvas 2D</dd></div>
-      </dl></section>
-<section aria-labelledby="h-new">
-      <h2 id="h-new">Back to the ridge</h2>
-      <figure>
-        <a href="/#play"><img src="../images/press-start.webp" alt="Play the current title screen, with the goat crossing the moon behind my name" width="720" height="405" loading="lazy"></a>
-        <figcaption>The opening shot in the current version.</figcaption>
+<main id="main" class="manual">
+  <div class="masthead"><h1>Press Start</h1></div>
+  <article>
+    <span class="vertical" aria-hidden="true">The portfolio of Matthew Szklarz</span>
+    <div class="feature">
+      <p class="lead">The 3D title screen on the front of this site. A black goat roams a Carpathian landscape in an attract-mode loop until you press start, which takes you into the portfolio.</p>
+      <figure class="title-shot">
+        <a href="/#play" aria-label="Play the title screen" tabindex="-1">
+          <img src="../images/press-start.webp" width="720" height="405" fetchpriority="high" alt="A black goat gallops across a full moon below my name.">
+        </a>
+        <figcaption>The opening shot: the moon ridge.</figcaption>
       </figure>
-      <p>The one shot I wanted to keep was the silhouette against the moon. For the rest I went back to the Nintendo 64 title screen for <i>Ocarina of Time</i> and imagined a ride through Transylvania.</p>
-      <div class="panels"><img loading="lazy" alt="Bran Castle seen from the air" src="../manual/castle.webp"><img loading="lazy" alt="The goats drinking at nightfall" src="../manual/bank.webp"></div><p>There’s a village with a steeple, a bridge and a view of Bran Castle. At the river, the goats stop to drink. The sun takes nine seconds to set, and the moon brings us back to the ridge.</p>
-      <p>I worked with Claude on the original and Codex on the new version.</p>
-      <p class="note">The adult knows where he’s going. The kid is trying to keep up.</p>
-      <p>With two goats on screen, I could give each one a different way of moving. The adult holds a steady line. The kid takes more steps, wanders off course and leans a little as he turns back. I watched the camera circle them to catch things like a beard coming loose from a chin.</p>
       <div class="links">
-        <a class="btn primary" href="/#play">Play the current title screen</a>
-        <a class="btn" href="https://github.com/matteszk/matteszk.github.io">View the code</a>
+        <a class="btn primary" href="/#play">Play the title screen</a>
+        <a class="btn" href="https://github.com/matteszk/matteszk.github.io/tree/main/intro">View the code</a>
       </div>
-    </section></div></article></main>
+    </div>
 
+    <div class="narrative">
+      <section aria-labelledby="h-idea">
+        <h2 id="h-idea">The idea</h2>
+        <p>This was my first project after a break from work, and I wanted the front door of my portfolio to feel like turning on an old console: a looping film that plays until you press start. The look comes from the attract screens of late-90s 3D games, with soft, low-contrast textures and fog.</p>
+        <p>I kept coming back to the title screen from <em>The Legend of Zelda: Ocarina of Time</em>.</p>
+      </section>
+
+      <section aria-labelledby="h-ai">
+        <h2 id="h-ai">Directing an AI collaborator</h2>
+        <p>More and more roles ask developers to move fast with AI. I tend to get absorbed in the setup before the doing starts, so for Press Start, a personal project, I made myself jump straight into the doing (and the fun!), leaning into vibe coding. Describe it, see it, react, repeat.</p>
+        <p>I built the original version with Claude and the current version with Codex, and I want to be clear about who did what. I art-directed it, from the concept and the scenes to the look and sound, through many rounds of revisions. The code is AI-written, by choice. I've hand-built games, Canvas animation and particle effects for years. This project was about practicing a different way to work.</p>
+        <p class="note">My job was the vision and the feedback loop. Deciding what each shot should feel like, and pushing until it did.</p>
+        <p>It's both frustrating and refreshing to be in the director's chair! At one point I found myself sending close-up photographs of goat eyes to an AI because the pupils were too wide.</p>
+        <p>The surprise was how much I enjoy the other half. Reverse-engineering what the AI wrote, figuring out how a shot or a sound actually works, and learning from code I didn't type.</p>
+      </section>
+
+      <section aria-labelledby="h-details">
+        <h2 id="h-details">Details</h2>
+        <p><strong>Everything happens in real time.</strong> The 3D models and their textures are generated in the browser. The scene renders at 720 × 405 to help give it that old console look.</p>
+        <p><strong>The goats have different personalities.</strong> The adult runs confidently ahead while the kid wanders off course and scrambles to keep up. In the meadow, he takes fourteen strides for every six the adult takes.</p>
+        <figure class="run">
+          <video id="gallop" controls muted playsinline preload="none" poster="meadow.webp" width="720" height="406" aria-label="The two goats running through the meadow, silent clip" aria-describedby="gallop-caption">
+            <source src="meadow.mp4" type="video/mp4">
+            <a href="meadow.mp4">Watch the meadow shot</a>
+          </video>
+          <figcaption id="gallop-caption">Watch the kid’s feet at half speed. This clip is silent.</figcaption>
+          <label class="speed" hidden><input type="checkbox" aria-controls="gallop"> Play at half speed</label>
+        </figure>
+        <p><strong>The reflections in the river</strong> come from a second camera below the water. Little ripples form where the goats' noses touch the surface.</p>
+        <figure id="h-new">
+          <img src="../manual/bank.webp" width="720" height="405" alt="The goats drink at the river’s edge as the moon rises over the opposite bank." loading="lazy">
+        </figure>
+        <p><strong>An original score</strong>, <em>Moon over Bran</em>, loops in time with the animation. Sound stays off until the visitor turns it on.</p>
+      </section>
+
+      <section aria-labelledby="h-tour">
+        <h2 id="h-tour">Beyond the title screen</h2>
+        <p>I liked the goats enough that I wanted them to stick around after you pressed start.</p>
+        <p>The portfolio itself takes its design cues from the instruction booklets that came with Nintendo 64 games. The goats are waiting for you on a hill overlooking the village.<span class="tour-link"> You can <a href="/work/">feed them apples</a>, make shooting stars appear in the sky or follow them down the hill, through the village and around Bran Castle.</span></p>
+        <figure class="shrine">
+          <img src="golden-apple.webp" width="1056" height="550" loading="lazy" alt="The goats bound uphill past a wooden shrine with a crown floating above a golden apple.">
+          <figcaption>The little roadside shrines along the way are inspired by Romanian <i lang="ro">troițe</i>. Mine are dedicated to golden apples.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="h-a11y">
+        <h2 id="h-a11y">Not everyone wants a film</h2>
+        <p>A 3D title screen is fun, but it shouldn't get in the way of anyone who just wants the portfolio.</p>
+        <ul>
+          <li><strong>Press Start</strong> goes straight to the <a href="/work/">portfolio</a>, with no menu in between.</li>
+          <li>Visitors with <strong>reduced motion</strong> turned on are sent to the portfolio automatically and can choose to play the title screen themselves.</li>
+          <li>The title screen works from the <strong>keyboard</strong>, with a visible gold focus outline. Enter or Space presses start.</li>
+          <li>If <strong>WebGL</strong> isn't available, a static version of the opening shot still takes you into the portfolio.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="reel-title">
+        <h2 id="reel-title">The original Press Start</h2>
+        <p>Here's the first version, back when I only had one goat to feed.<span class="tour-link"> These days <a href="/work/">you can feed them yourself</a>. Red apples only (I can’t stand green apples).</span></p>
+        <figure class="reel" id="original">
+          <video id="archive" controls playsinline preload="none" poster="press-start-original.jpg" width="1280" height="720"
+                 aria-labelledby="reel-title" aria-describedby="film-description">
+            <source src="press-start-original.mp4" type="video/mp4">
+            <track kind="captions" src="press-start-original.vtt" srclang="en" label="English">
+          </video>
+          <p id="film-description">A black goat crosses a moonlit ridge. The camera swings over the fields, then drops beside him as he runs past the village. He stops for an apple before heading into the mountains and past the castle.</p>
+        </figure>
+      </section>
+
+      <section class="credits" aria-labelledby="credits">
+        <h2 id="credits">Project details</h2>
+        <dl class="facts">
+          <div><dt>Type</dt><dd>Personal project</dd></div>
+          <div><dt>My role</dt><dd>Concept, art direction</dd></div>
+          <div><dt>Code</dt><dd>Written with Claude and Codex</dd></div>
+          <div><dt>Built with</dt><dd>Three.js, WebGL, Canvas 2D, JavaScript</dd></div>
+          <div><dt>Source</dt><dd><a href="https://github.com/matteszk/matteszk.github.io/blob/e99b80408b8ac5163cef48d1ce92f82c4597a1bd/index.html">Original code</a> · <a href="https://github.com/matteszk/matteszk.github.io/blob/main/work/manual/village.js">Village tour</a></dd></div>
+        </dl>
+      </section>
+    </div>
+  </article>
+</main>
+<script src="press-start.js" defer></script>
 <footer class="end">
  <span>© 2026 Matthew Szklarz</span>
  <div class="contact-links">

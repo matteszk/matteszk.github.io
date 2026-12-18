@@ -1,6 +1,5 @@
-@font-face{font-family:Cabin;src:url('Cabin.ttf') format('truetype');font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}
-:root{--ivory:#fff2d7;--base:#170f1c;color:var(--ivory);background:#000;font-family:Cabin,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+:root{--ivory:#fff2d7;--base:#170f1c;color:var(--ivory);background:#000;font-family:Cabin,sans-serif;-webkit-font-smoothing:antialiased}
 body,p,h1,h2{margin:0}
 body{max-width:80rem;margin-inline:auto}
 [hidden]{display:none!important}
@@ -21,6 +20,7 @@ svg{display:inline-block;width:.92em;height:.92em;vertical-align:-.06em;flex-shr
 .hero::after{content:"";position:absolute;inset:auto 0 -1px;height:17%;pointer-events:none;background:linear-gradient(0deg,var(--base) 0%,#170f1cc4 26%,transparent 100%)}
 .scene{position:absolute;inset:0;user-select:none;-webkit-user-select:none}
 #valley,.air,.grass,.scene::after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scene canvas{image-rendering:pixelated}
 .scene::after{content:''}
 .air,.stage{z-index:1}
 .stage{position:absolute;left:60.8%;top:30.25%;width:33.32%;height:59.61%}

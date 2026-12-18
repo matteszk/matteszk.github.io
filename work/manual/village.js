@@ -1381,9 +1381,12 @@ function resize(){
  lensShiftX=1-2*(place.center*sceneRect.width+sceneRect.left-bounds.left)/bounds.width
  lensShiftY=-2*lift/bounds.height
  const w=bounds.width,h=bounds.height
- if(!w||!h)return
- const scale=Math.min(1.8,Math.max(1,devicePixelRatio),1360/w,640/h)
- R.setSize(Math.round(w*scale),Math.round(h*scale),false)
+ if(!w||!h||!sceneRect.width)return
+ // Keep one pixel grid across the full hill. Phones crop the view, so
+ // render only the visible columns. The camera still uses the CSS aspect.
+ const scale=Number(scene.dataset.renderWidth)/sceneRect.width
+ const rw=Math.max(1,Math.round(w*scale)),rh=Math.max(1,Math.round(h*scale))
+ if(canvas.width!==rw||canvas.height!==rh)R.setSize(rw,rh,false)
  C.aspect=w/h
 }
 const place={x:1.1,z:80.8,rise:3.11,yaw:-.265,tilt:-.066,fov:56.5,center:.694}

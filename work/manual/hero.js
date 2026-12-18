@@ -35,10 +35,17 @@
    o.bow=catching;o.flight=flight;o.gather=gather
    o.blink=own&&u>.455&&u<.59
  }
- art.width=1361;art.height=513
- const c=art.getContext('2d');c.setTransform(art.width/2041,0,0,art.height/770,0,0)
- layer.width=800;layer.height=540
- const ctx=layer.getContext('2d');ctx.imageSmoothingEnabled=true
+ const c=art.getContext('2d'),ctx=layer.getContext('2d')
+ // Match the WebGL pixel grid. Keep the original drawing and hit coordinates.
+ function sizeEffects(){
+   const width=Number(scene.dataset.renderWidth)
+   art.width=width;art.height=Math.round(width*770/2041)
+   c.setTransform(art.width/2041,0,0,art.height/770,0,0)
+   layer.width=Math.round(width*.3332);layer.height=Math.round(art.height*.5961)
+   ctx.setTransform(layer.width/800,0,0,layer.height/540,0,0)
+   ctx.imageSmoothingEnabled=false
+ }
+ sizeEffects()
  let seed=3844
  function random(){return (seed=seed*16807%2147483647)/2147483647}
  const stars=Array.from({length:35},()=>[720+random()*1310,12+random()*205,random()*7])

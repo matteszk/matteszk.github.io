@@ -1,20 +1,18 @@
+@import url("type.css");
 @import url("header.css");
 @import url("margin.css");
 @import url("focus.css");
 @import url("footer.css");
-@font-face{font-family:Manual;src:url(BarlowCondensed-Medium.ttf) format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:Manual;src:url(BarlowCondensed-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:Cabin;src:url(Cabin.ttf) format('truetype');font-weight:400 700;font-display:swap}
 :root{background:#000}
 @media (prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
 }
-:root{--display:"Times New Roman",Georgia,serif;--paper:#fffcf8;--ink:#161623;--line:#9c9199;--muted:#45374d;--link:#66307a;--title:#5b336b;--edge:#977998;--golden:#fff4c6;--grain:url('paper.webp');--rock:url("marble.webp")}
+:root{--paper:#fffcf8;--ink:#161623;--line:#9c9199;--muted:#45374d;--link:#66307a;--title:#5b336b;--edge:#977998;--golden:#fff4c6;--grain:url('paper.webp');--rock:url("marble.webp")}
 .blue{--title:#244872;--edge:#7c9aba;--link:#16497a}
 .red{--title:#752e35;--edge:#bd818a;--link:#7b1d2a}
 .green{--title:#315842;--edge:#7c9e8b;--link:#1a5546}
 .manual,.end{box-sizing:border-box}
-.manual{font:500 clamp(18px,1.46cqw,23px)/1.29 Manual,"Arial Narrow",sans-serif;letter-spacing:.002em;color:var(--ink);background:var(--paper) var(--grain);background-blend-mode:multiply;text-rendering:optimizeLegibility}
+.manual{font:500 clamp(18px,1.46cqw,23px)/1.29 Manual,Cabin,sans-serif;letter-spacing:.002em;color:var(--ink);background:var(--paper) var(--grain);background-blend-mode:multiply;text-rendering:optimizeLegibility}
 .manual a,.case .manual a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
 .manual p a,.manual li a{text-decoration:underline}
 .manual :is(p,li,dd) a:hover:not(:focus-visible){color:var(--link-hover);text-decoration-thickness:2px}
@@ -26,7 +24,7 @@
 .leaf{display:flex;flex-direction:column;min-width:0;padding:1.5em 2.7cqw .95em;position:relative}
 .leaf:first-child{padding-left:6.4cqw}
 .leaf:last-child{padding-right:4.25cqw}
-.manual .bar{box-sizing:border-box;position:relative;z-index:1;margin:0 0 .65em;min-height:1.64em;background:linear-gradient(95deg,#c2c6ca,#d8dcdc 49%,#bec5c8);border:1px solid #92969b;border-color:#f5f9fb #797981 #63606a #eff2f3;box-shadow:inset 0 1px #fff8,0 1.3px 1px #1515284a;display:flex;align-items:center;justify-content:center;padding:.11em .58em .15em;text-align:center;font:700 1.28em/1.12 Manual,"Arial Narrow",sans-serif;color:#11121c;text-shadow:.6px .9px #fff8;letter-spacing:.004em}
+.manual .bar{box-sizing:border-box;position:relative;z-index:1;margin:0 0 .65em;min-height:1.64em;background:linear-gradient(95deg,#c2c6ca,#d8dcdc 49%,#bec5c8);border:1px solid #92969b;border-color:#f5f9fb #797981 #63606a #eff2f3;box-shadow:inset 0 1px #fff8,0 1.3px 1px #1515284a;display:flex;align-items:center;justify-content:center;padding:.11em .58em .15em;text-align:center;font:700 1.28em/1.12 Manual,Cabin,sans-serif;color:#11121c;text-shadow:.6px .9px #fff8;letter-spacing:.004em}
 .leaf:first-child .bar{margin-left:-3.4cqw}
 .manual .bar a{color:inherit;position:static}
 .entry{position:relative;isolation:isolate;margin-bottom:1.77em}
@@ -57,7 +55,7 @@
 .art-pad img{transform:rotate(-5deg)}
 .shot,.panels>img{width:42%;aspect-ratio:1.62;object-fit:cover;margin-top:.28em;border:2px solid #272633;box-shadow:1px 2.5px 1px #32253a44}
 .minor:nth-of-type(2) .shot{order:-1}
-.credit{font:700 .93em/1.12 Manual,Arial,sans-serif;letter-spacing:.012em;margin:0 0 .35em;color:var(--title)}
+.credit{font:700 .93em/1.12 Manual,Cabin,sans-serif;letter-spacing:.012em;margin:0 0 .35em;color:var(--title)}
 .details p{max-width:33em;text-wrap:pretty}
 .case .manual .btn{display:inline-flex;align-items:center;justify-content:center;gap:.68em;color:#231d2c;text-decoration:none;border-radius:.76em;border:1px solid #27212e45;border-bottom:2px solid #342c3b78;box-shadow:inset 1px 1.5px #ffffffaa,1px 1px 1px #1d223614;font:700 .92em/1.16 Manual,sans-serif;padding:.36em .82em .39em;margin-top:.78em;background-color:#d6c5dc}
 .folio{margin-top:auto;position:relative;font-size:.88em}
