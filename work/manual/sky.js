@@ -9,7 +9,7 @@
  const ready=()=>{if(daylight.naturalWidth)disc.hidden=false}
  daylight.addEventListener('load',ready,{once:true})
  ready()
- disc.onclick=()=>{
+ bindHeroButton(disc,()=>{
    const day=scene.classList.toggle('sunny')
    if(ctx){
      sky.hidden=day
@@ -18,7 +18,7 @@
    disc.title=day?'Switch to moonlight':'Switch to daylight'
    disc.setAttribute('aria-label',disc.title)
    scene.dispatchEvent(new Event('lightchange'))
- }
+ })
  if(!ctx)return
 
  // Trace the trees, ridge, steeple and castle once. The same clipping path
@@ -58,7 +58,7 @@
      const dx=dir*Math.min(rand(335,610),(dir>0?right-x:x-left)*.95)
      const crossing=(x-1510)*(x+dx-1510)<0
      const dy=(crossing?rand(45,85):clamp(y+rand(56,149),70,rand(146,195)))-y
-     const bow=crossing?rand(20,76):rand(12,54)
+     const bow=Math.min(crossing?rand(20,76):rand(12,54),Math.max(0,Math.min(y,y+dy)-12))
      let room=Infinity
      for(let j=1;j<=20;j++){
        const u=j/20,px=x+dx*u,py=y+dy*u-bow*4*u*(1-u)
@@ -75,9 +75,9 @@
    wishes=wishes.filter(s=>now-s.start<s.duration)
    if(!wishes.length)sky.classList.remove('wishing')
    for(const s of wishes){
-     if(motion.matches){twinkle(s.x,s.y,17,1);continue}
+     if(motion.matches){twinkle(s.x,s.y,17*s.scale,1);continue}
      const t=Math.max(0,(now-s.start)/s.duration)
-     if(t<.28)twinkle(s.x,s.y,14-26*t,1-t/.28)
+     if(t<.28)twinkle(s.x,s.y,(14-26*t)*s.scale,1-t/.28)
      // The head leaves from the pointer. Short, stepped trails taper in its wake.
      for(let i=38;i>=0;i--){
        const u=t*1.21-i*.0055
@@ -86,7 +86,7 @@
        const alpha=(1-i/39)**1.5*Math.min(1,(1-u)*4)
        ctx.globalAlpha=alpha
        ctx.fillStyle=i<15?'#fff9d0':'#ffc968'
-       ctx.fillRect(Math.round(x)-2,Math.round(y)-1,5,i<14?3:2)
+       ctx.fillRect(Math.round(x)-2*s.scale,Math.round(y)-s.scale,5*s.scale,(i<14?3:2)*s.scale)
        if(i===0)twinkle(x,y,s.size,alpha)
      }
    }
@@ -97,24 +97,26 @@
    cancelAnimationFrame(frame);clearTimeout(expiry)
    frame=0;wishes=[];ctx.clearRect(0,0,W,H);sky.classList.remove("wishing")
  }
- sky.onclick=e=>{
+ bindHeroButton(sky,e=>{
    if(sky.hidden)return
    const rect=sky.getBoundingClientRect(),crop=scene.parentElement.getBoundingClientRect()
    const scale=W/rect.width
-   const x=e.detail?(e.clientX-rect.left)*scale:W*.625
-   const y=e.detail?(e.clientY-rect.top)*H/rect.height:H*.45
+   // Touch positions are relative to the cropped, oversized sky, not the viewport.
+   const accent=clamp(scale*.61,1,2.15)
+   const x=e?(e.clientX-rect.left)*scale:W*.625
+   const y=e?clamp((e.clientY-rect.top)*H/rect.height,16,H-16):H*.45
    const left=Math.max(256,(crop.left-rect.left)*scale+24)
    const right=Math.min(1710,(crop.right-rect.left)*scale-24)
    const start=performance.now()
    sky.classList.add('wishing')
-   wishes.push({...trajectory(x,y,left,right),size:rand(8,14),duration:rand(750,1150),start})
+   wishes.push({...trajectory(x,y,left,right),scale:accent,size:rand(8,14)*accent,duration:rand(850,1150),start})
    if(wishes.length>6)wishes.shift()
    if(!frame)draw(start)
    if(motion.matches){
      clearTimeout(expiry)
-     expiry=setTimeout(reset,920)
+     expiry=setTimeout(reset,1150)
    }
- }
+ })
  motion.addEventListener('change',reset)
  window.addEventListener('pagehide',reset)
 })()

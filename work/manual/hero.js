@@ -1,7 +1,7 @@
 // Carpathian evening · local portfolio study
 ;(()=>{
  const $=s=>document.querySelector(s), canvas=$('#herd'), stage=$('#stage'), scene=$('#scene')
- const label=$('#status'),controls=$('.controls'),feed=$('.feed')
+ const feed=$('.feed')
  const art=$('.air'),layer=$('.grass'),apple=feed.querySelector('img')
  const T=window.THREE
  if(!T||!window.createValleyBuck)return
@@ -17,7 +17,7 @@
  graph.add(lamp,hemi,rim)
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  let time=1.73,last=null,frame=0,visible=true,live=true
- let restingBite=null,action=null,next=0,apples=0,sparkTimer=0,waiting=null
+ let restingBite=null,action=null,accent=1,sparkTimer=0,waiting=null
  const focus={x:0,y:0,near:false}
  const hearts=[]
  // Rig coordinates in pair.js are expressed relative to the head pivot.
@@ -125,7 +125,7 @@
    ctx.save()
    ctx.globalAlpha=opacity
    ctx.translate(x,y)
-   ctx.scale(scale,scale)
+   ctx.scale(scale*accent,scale*accent)
    for(let i=0;i<6;i++)for(let j=0;j<7;j++)if(heart[i][j]==='1'){
      ctx.fillStyle=i===0?'#ffad66':i===1&&j===1?'#ffe7a8':i<4?'#fb5134':'#cd260f'
      ctx.fillRect((j-3.5)*4,(i-6)*4,4.2,4.2)
@@ -155,7 +155,7 @@
    const o=herd[action.who],u=action.age,x=o.mouth.x-5,y=o.mouth.y+3
    const k=clamp(u/.446)
    if(u<.535){
-     const size=(o.small?36:43)*smooth(k*7)*(1-smooth((u-.43)/.104))
+     const size=(o.small?36:43)*accent*smooth(k*7)*(1-smooth((u-.43)/.104))
      ctx.save()
      ctx.translate(mix(x-118,x,k),mix(y+77,y,k)-79*4*k*(1-k))
      ctx.rotate(-.62+1.1*k)
@@ -215,6 +215,8 @@
    frame=0;last=null;wake()
  }
  function resize(){
+   // Keep tiny sprites visible when the 800-unit stage shrinks to a phone.
+   accent=clamp(400/stage.clientWidth,1,2)
    const width=Math.min(1440,Math.ceil(stage.clientWidth*Math.min(2,devicePixelRatio)))
    if(!live||!width)return
    renderer.setSize(width,Math.round(width*.675),false)
@@ -225,15 +227,12 @@
    if(action&&!motion.matches){waiting=who;return}
    if(!motion.matches)action={who,age:0}
    else restingBite=who
-   next=1-who
-   label.textContent=(who?'The adult goat':'The kid')+' got an apple. '+(++apples)+(apples===1?' apple.':' apples.')
    if(motion.matches){
      clearTimeout(sparkTimer);overlay()
-     sparkTimer=setTimeout(()=>{restingBite=null;overlay()},870)
+     sparkTimer=setTimeout(()=>{restingBite=null;overlay()},1250)
    }else wake()
  }
- feed.onclick=()=>offer(next)
- $('.stage .kid').onclick=()=>offer(0);$('.stage .buck').onclick=()=>offer(1)
+ stage.addEventListener('feed',e=>offer(e.detail))
  scene.onpointermove=e=>{
    if(motion.matches||e.pointerType!=='mouse')return
    const bounds=stage.getBoundingClientRect()
@@ -251,7 +250,7 @@
  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(scene)
  new ResizeObserver(resize).observe(stage)
  function activate(v){
-   live=v;controls.hidden=!v;stage.classList.toggle('live',v);sync()
+   live=v;stage.classList.toggle('live',v);sync()
  }
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();activate(false);ctx.clearRect(0,0,800,540)})
  canvas.addEventListener('webglcontextrestored',()=>{activate(true);resize()})
