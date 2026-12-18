@@ -16,8 +16,9 @@
  lamp.position.set(-5,3.8,1.1);rim.position.set(.4,3.2,-5.2)
  graph.add(lamp,hemi,rim)
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let reduced=motion.matches
  let time=1.73,last=null,frame=0,visible=true,live=true
- let restingBite=null,action=null,accent=1,sparkTimer=0,waiting=null
+ let action=null,accent=1,waiting=null
  const focus={x:0,y:0,near:false}
  const hearts=[]
  // Rig coordinates in pair.js are expressed relative to the head pivot.
@@ -64,7 +65,7 @@
    const chewing=own&&u>.435?sin((u-.435)*(small?28:21))*(1-gum(u,.72,1.24)):0
    const flight=small&&own?clamp((u-.175)/.485):0,high=4*flight*(1-flight)
    const gather=small&&own?Math.max(0,1-Math.abs(u-.136)/.104)+Math.max(0,1-Math.abs(u-.699)/.08):0
-   const aim=focus.near&&!motion.matches,preview=aim?clamp((focus.y-(small?521:403))*.00092,-.159,.31):.04*sin(period*.87)
+   const aim=focus.near&&!reduced,preview=aim?clamp((focus.y-(small?521:403))*.00092,-.159,.31):.04*sin(period*.87)
    const glance=aim?clamp((focus.x-(small?1420:1510))*.00054,-.12,.42):.06+.075*cos(period*.77)
    const turn=(1-exp(-dt*7.8))
    o.yaw=mix(o.yaw,own?.031:glance,turn)
@@ -105,7 +106,7 @@
  }
  function air(){
    c.clearRect(0,0,2041,770)
-   if(light>=1)return
+   if(reduced||light>=1)return
    c.globalCompositeOperation='lighter'
    for(const [x,y,k] of stars){
      const a=pow(Math.max(0,sin(time*1.22+k)),5)
@@ -134,13 +135,7 @@
  }
  function overlay(){
    ctx.clearRect(0,0,800,540)
-   if(motion.matches){
-     if(restingBite!==null){
-       const p=herd[restingBite].horns
-       love(p.x,p.y-(restingBite?60:34),1)
-     }
-     return
-   }
+   if(reduced)return
    if(action)bite()
    for(let i=hearts.length-1;i>=0;i--){
      const h=hearts[i],t=(time-h.born)/1.95
@@ -189,8 +184,8 @@
  function paint(dt=0){
    if(!live)return
    const target=scene.classList.contains('sunny')?1:0
-   if(light!==target)relight(motion.matches?target:light+clamp(target-light,-dt/1.2,dt/1.2))
-   if(!motion.matches){
+   if(light!==target)relight(reduced?target:light+clamp(target-light,-dt/1.2,dt/1.2))
+   if(!reduced){
      time+=dt
      if(action){
        action.age+=dt
@@ -202,13 +197,13 @@
  }
  function tick(now){
    frame=0
-   if(!live||!visible||document.hidden||motion.matches)return
+   if(!live||!visible||document.hidden||reduced)return
    const delay=last===null?34:now-last
    if(delay>=(action||hearts.length||focus.near?15:32)){paint(Math.min(.055,.001*delay));last=now}
    wake()
  }
  function wake(){
-   if(live&&visible&&!document.hidden&&!frame&&!motion.matches)frame=requestAnimationFrame(tick)
+   if(live&&visible&&!document.hidden&&!frame&&!reduced)frame=requestAnimationFrame(tick)
  }
  function sync(){
    if(frame)cancelAnimationFrame(frame)
@@ -223,25 +218,21 @@
    paint()
  }
  function offer(who){
-   if(!live)return
-   if(action&&!motion.matches){waiting=who;return}
-   if(!motion.matches)action={who,age:0}
-   else restingBite=who
-   if(motion.matches){
-     clearTimeout(sparkTimer);overlay()
-     sparkTimer=setTimeout(()=>{restingBite=null;overlay()},1250)
-   }else wake()
+   if(!live||reduced)return
+   if(action){waiting=who;return}
+   action={who,age:0}
+   wake()
  }
  stage.addEventListener('feed',e=>offer(e.detail))
  scene.onpointermove=e=>{
-   if(motion.matches||e.pointerType!=='mouse')return
+   if(reduced||e.pointerType!=='mouse')return
    const bounds=stage.getBoundingClientRect()
    focus.x=1170+800*(e.clientX-bounds.left)/bounds.width;focus.y=155+540*(e.clientY-bounds.top)/bounds.height;focus.near=focus.x>930
  }
  scene.onpointerleave=()=>focus.near=false
- motion.addEventListener('change',()=>{
-   clearTimeout(sparkTimer)
-   hearts.length=0;restingBite=null;waiting=null;action=null;focus.near=false
+ motion.addEventListener('change',e=>{
+   reduced=e.matches
+   hearts.length=0;waiting=null;action=null;focus.near=false
    sync();paint()
  })
  document.addEventListener('visibilitychange',sync)

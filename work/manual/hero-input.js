@@ -7,7 +7,7 @@ function bindHeroButton(button, press, drag){
     start=null
   }
   button.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary||e.button!==0)return
+    if(button.disabled||!e.isPrimary||e.button!==0)return
     clear()
     ignoreUntil=0
     const draggable=drag?.accept(e)
@@ -34,18 +34,21 @@ function bindHeroButton(button, press, drag){
   button.addEventListener('lostpointercapture',cancel)
   window.addEventListener('pagehide',clear)
   button.addEventListener('click',e=>{
-    if(e.detail&&performance.now()<ignoreUntil)return
+    if(button.disabled||(e.detail&&performance.now()<ignoreUntil))return
     press(e.detail?e:null)
   })
+  return clear
 }
 
 ;(()=>{
   const hero=document.querySelector('.hero'),stage=hero.querySelector('.stage')
   const targets=[stage.querySelector('.kid'),stage.querySelector('.buck')]
   const feed=hero.querySelector('.feed'),apple=feed.querySelector('img')
-  const label=hero.querySelector('#status')
+  const label=hero.querySelector('#status'),controls=hero.querySelector('.controls')
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
   let next=0,count=0,expiry=0,ghost
   function give(who){
+    if(motion.matches)return
     next=1-who
     label.textContent=(who?'The adult goat':'The kid')+' got an apple. '+(++count)+(count===1?' apple.':' apples.')
     if(stage.classList.contains('live')){
@@ -77,7 +80,7 @@ function bindHeroButton(button, press, drag){
     return best
   }
   targets.forEach((button,i)=>bindHeroButton(button,()=>give(i)))
-  bindHeroButton(feed,()=>give(next),{
+  const cancelDrag=bindHeroButton(feed,()=>give(next),{
     accept:e=>e.target===apple||e.pointerType==='mouse',
     move(e){
       if(!ghost){
@@ -95,6 +98,18 @@ function bindHeroButton(button, press, drag){
       if(who!==-1)give(who)
     }
   })
-  stage.classList.add('interactive')
-  hero.querySelector('.controls').hidden=false
+  function syncFeeding(){
+    const reduced=motion.matches
+    controls.hidden=label.hidden=reduced
+    stage.classList.toggle('interactive',!reduced)
+    for(const button of [feed,...targets])button.disabled=button.hidden=reduced
+    if(reduced){
+      cancelDrag()
+      clearTimeout(expiry)
+      delete stage.dataset.fed
+      label.textContent=''
+    }
+  }
+  motion.addEventListener('change',syncFeeding)
+  syncFeeding()
 })()

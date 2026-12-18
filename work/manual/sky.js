@@ -4,6 +4,7 @@
  const sky=scene.querySelector('.sky'),disc=scene.querySelector('.moon')
  const daylight=scene.querySelector('.daylight')
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let reduced=motion.matches
  const canvas=sky.querySelector('canvas'),ctx=canvas.getContext('2d')
  const W=2041,H=280
  const ready=()=>{if(daylight.naturalWidth)disc.hidden=false}
@@ -11,10 +12,7 @@
  ready()
  bindHeroButton(disc,()=>{
    const day=scene.classList.toggle('sunny')
-   if(ctx){
-     sky.hidden=day
-     if(day)reset()
-   }
+   if(ctx)syncSky()
    disc.title=day?'Switch to moonlight':'Switch to daylight'
    disc.setAttribute('aria-label',disc.title)
    scene.dispatchEvent(new Event('lightchange'))
@@ -30,11 +28,10 @@
    [1743,147],[1763,158],[1784,111],[1841,84],[1910,34],[1992,0]]
  sky.style.clipPath='polygon('+ridge.map(([x,y])=>100*x/W+'% '+100*y/H+'%').join(',')+')'
  sky.style.height=100*H/770+'%'
- sky.hidden=false
  canvas.width=W;canvas.height=H
  const rand=(a,b)=>a+(b-a)*Math.random()
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
- let wishes=[],frame=0,expiry=0
+ let wishes=[],frame=0
  function twinkle(x,y,size,alpha){
    ctx.globalAlpha=alpha
    const glow=ctx.createRadialGradient(x,y,1,x,y,size*2.1)
@@ -70,12 +67,12 @@
    return best
  }
  function draw(now){
+   if(reduced||sky.hidden)return reset()
    frame=0
    ctx.clearRect(0,0,W,H)
    wishes=wishes.filter(s=>now-s.start<s.duration)
    if(!wishes.length)sky.classList.remove('wishing')
    for(const s of wishes){
-     if(motion.matches){twinkle(s.x,s.y,17*s.scale,1);continue}
      const t=Math.max(0,(now-s.start)/s.duration)
      if(t<.28)twinkle(s.x,s.y,(14-26*t)*s.scale,1-t/.28)
      // The head leaves from the pointer. Short, stepped trails taper in its wake.
@@ -91,14 +88,18 @@
      }
    }
    ctx.globalAlpha=1
-   if(wishes.length&&!motion.matches)frame=requestAnimationFrame(draw)
+   if(wishes.length)frame=requestAnimationFrame(draw)
  }
  function reset(){
-   cancelAnimationFrame(frame);clearTimeout(expiry)
+   cancelAnimationFrame(frame)
    frame=0;wishes=[];ctx.clearRect(0,0,W,H);sky.classList.remove("wishing")
  }
+ function syncSky(){
+   sky.disabled=sky.hidden=reduced||scene.classList.contains('sunny')
+   if(sky.hidden)reset()
+ }
  bindHeroButton(sky,e=>{
-   if(sky.hidden)return
+   if(sky.hidden||reduced)return
    const rect=sky.getBoundingClientRect(),crop=scene.parentElement.getBoundingClientRect()
    const scale=W/rect.width
    // Touch positions are relative to the cropped, oversized sky, not the viewport.
@@ -112,11 +113,8 @@
    wishes.push({...trajectory(x,y,left,right),scale:accent,size:rand(8,14)*accent,duration:rand(850,1150),start})
    if(wishes.length>6)wishes.shift()
    if(!frame)draw(start)
-   if(motion.matches){
-     clearTimeout(expiry)
-     expiry=setTimeout(reset,1150)
-   }
  })
- motion.addEventListener('change',reset)
+ motion.addEventListener('change',e=>{reduced=e.matches;syncSky()})
+ syncSky()
  window.addEventListener('pagehide',reset)
 })()

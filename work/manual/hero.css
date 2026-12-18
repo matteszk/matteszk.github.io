@@ -100,3 +100,7 @@ h1 span{display:inline-block}
  .hero::after{height:14%;background:linear-gradient(transparent,#191324ed)}
  .hero{background:linear-gradient(122deg,#15142d,#312653 65%,#362353)}
 }
+/* Keep the motion controls out of the layout while the preference changes. */
+@media (prefers-reduced-motion:reduce){
+ .hero .controls,.hero .stage button,.hero .sky,.held-apple,.stage[data-fed]::after{display:none}
+}
