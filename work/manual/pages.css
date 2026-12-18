@@ -68,12 +68,13 @@
 .about h3::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#8f899574,#aca7a84d)}
 .bio p{margin:0 0 .82em;line-height:1.38;text-wrap:pretty}
 .bio p:last-of-type{margin-bottom:0}
-/* The paragraph runs above the horns, then follows the dog's tail. */
+/* Reserve the horns and tail explicitly. WebKit misplaces the image-based wrap. */
 .bio .discovery{
  float:right;display:block;width:76%;height:auto;
- margin:clamp(1.65em,12em - 15.25cqw,5.75em) -.5em 0 0;
+ margin:10% -.5em 0 0;
  background:radial-gradient(ellipse 16% 24% at 32% 67%,#a77ec788,transparent),radial-gradient(ellipse 22% 28% at 71% 28%,#9975b978,transparent),radial-gradient(ellipse 19% 18% at 78% 81%,#8394ca85,transparent);
- shape-outside:url("discovery-ink.webp");shape-image-threshold:.22;shape-margin:.55em;
+ shape-outside:polygon(50% 17%,100% 17%,100% 100%,0 100%,0 60%,38% 58%,40% 45%,31% 36%,31% 33%,50% 33%);
+ shape-margin:.55em;
  pointer-events:none
 }
 #skills{scroll-margin-top:1em}
@@ -166,7 +167,12 @@
  .case .casefold .opening{margin-bottom:.75em}
  .case .summary .lead{font-size:1.14em}
  .case .manual .narrative{padding:1.35em 5% .4em 9%;background:linear-gradient(90deg,var(--edge) 0%,var(--edge) 5.8%,transparent 5.8%)}
- .bio .discovery{margin-top:clamp(.15em,13.3em - 35cqw,7.3em);width:72%}
+ .bio .discovery{width:72%}
+}
+/* Stack when the bio has under ~480px, including the start of the two-page spread. */
+@media (max-width:560px), (800px < width <= 1180px){
+ .bio{display:flex;flex-direction:column}
+ .bio .discovery{order:1;float:none;shape-outside:none;width:min(100%,21rem);margin:.8em auto 0}
 }
 @media(max-width:520px){
  .inner{display:block}
