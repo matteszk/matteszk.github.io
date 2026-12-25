@@ -41,6 +41,7 @@ Then open `http://localhost:8000` and click through:
 |------|-----|
 | Intro | `http://localhost:8000/` |
 | Work | `http://localhost:8000/work/` |
+| Résumé | `http://localhost:8000/resume` |
 | Press Start case study | `http://localhost:8000/work/press-start/` |
 | Hal's Big Dig case study | `http://localhost:8000/work/hals-big-dig/` |
 
@@ -65,6 +66,7 @@ To use a custom domain:
 - **intro/ridge.webp** and **intro/title.webp** provide the static fallback.
 - **intro/moon-over-bran.mp3** is the optional score.
 - **work/** holds the portfolio and case studies. The Press Start case study documents the earlier intro.
+- **resume/index.html** sends the shareable `/resume` address directly to **resume.pdf**. When replacing the PDF, also update **work/Matthew-Szklarz-Resume.pdf** so existing shared links keep serving the same résumé.
 - **preview.command** serves the checkout for local testing.
 - **CNAME** sets the custom domain.
 
