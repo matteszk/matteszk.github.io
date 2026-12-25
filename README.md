@@ -58,7 +58,7 @@ Shaolin Snacker deploys with the rest of the site at `https://matthewszklarz.com
 
 ## Shaolin Snacker
 
-The arcade is a self-contained page in **shaolin-snacks/**. Its styles and keyboard controls load only on that page. The portfolio's About section links to it, and its snack boxes link back to `/work/`, `/resume`, and LinkedIn.
+The arcade is a self-contained page in **shaolin-snacks/**. Its styles and keyboard controls load only on that page. Its snack boxes link back to `/work/`, `/resume`, and LinkedIn.
 
 Click the cabinet or **INSERT COIN(S)** to enter; the illuminated coin insert plays the quarter animation. **A/D** move, **W** jumps, **S** ducks in place, **J** punches, and **K** kicks. Kick low snacks, punch middle snacks, and jump-punch high snacks. **Escape** returns to the cabinet. After game over, **J** or **Enter** restarts. The best score stays in that browser's local storage.
 
