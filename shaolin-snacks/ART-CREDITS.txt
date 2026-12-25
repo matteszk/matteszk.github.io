@@ -1,0 +1,9 @@
+Shaolin Snacker
+Concept and art direction by Matthew Szklarz.
+
+Cabinet illustration, marquee, packaging parodies, stage, snacks and hero
+sprite artwork were created with OpenAI image generation for this project.
+The playable hero uses 25 complete raster poses in snacker-hero-atlas-v1.png.
+
+Press Start 2P by CodeMan38 is loaded through Google Fonts.
+https://fonts.google.com/specimen/Press+Start+2P

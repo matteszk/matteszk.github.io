@@ -1,5 +1,5 @@
 #!/bin/bash
-# Local preview of the whole site (intro, /work, and case studies).
+# Local preview of the whole site (intro, work, case studies, and arcade).
 # Mac: run `bash preview.command` in Terminal (or double-click it in a git clone).
 # Serves this folder over HTTP so root links like /work/ and /#play work,
 # opens your browser, and prints an address for your phone (same Wi-Fi only).
@@ -29,6 +29,8 @@ echo ""
 echo "  Previewing the site at $URL"
 echo "    Intro:          $URL/"
 echo "    Work page:      $URL/work/"
+echo "    Shaolin Snacker: $URL/shaolin-snacks/"
+echo "    Résumé:         $URL/resume"
 echo "    Press Start:    $URL/work/press-start/"
 echo "    Hal's Big Dig:  $URL/work/hals-big-dig/"
 echo ""

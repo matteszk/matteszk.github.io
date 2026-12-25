@@ -1,0 +1,39 @@
+/* Dual-mechanism coin door: two separate slot/lens assemblies, one working lamp. */
+.coin-door.coin-v11{left:113px;top:23px;width:192px;height:189px;padding:0;display:block;overflow:visible;border:6px solid #080b0e;border-radius:10px;background:linear-gradient(115deg,#252c30 0,#161c21 18%,#11171c 68%,#1a2329);box-shadow:0 0 0 1px #4a555b,inset 0 0 0 2px #263138,inset 0 0 14px #03070baa,3px 5px 6px #0009}
+.coin-v11:before{content:'';position:absolute;inset:4px;border:1px solid #39434a;border-radius:6px;opacity:.52;pointer-events:none}
+.coin-v11 .coin-mechanism{position:absolute;left:17px;top:19px;width:61px;height:145px}
+.coin-v11 .coin-mechanism.unlit{left:97px}
+.coin-v11 .coin-entry{position:absolute;left:0;top:0;width:12px;height:60px;border:1px solid #333e44;border-radius:2px;background:linear-gradient(90deg,#151c20,#03070a 30%,#060a0c 75%,#3b474d);box-shadow:1px 1px 1px #000,inset 0 2px 1px #070b0e}
+.coin-v11 .coin-entry i{position:absolute;left:5px;top:5px;width:2px;height:48px;background:#020304;border-right:1px solid #56616a;box-shadow:0 0 2px #000}
+.coin-v11 .reject-lens{position:absolute;left:16px;top:0;width:37px;height:60px;border:3px solid #780b13;border-radius:3px;background:linear-gradient(105deg,#55101b,#3b0b12 25%,#4a111a 65%,#2b080e);box-shadow:0 0 0 2px #05090d,inset 1px 1px 1px #cd3a3a,inset -1px -2px 2px #1c0207,1px 3px 1px #030609;isolation:isolate}
+.coin-v11 .reject-lens:before{content:'';position:absolute;inset:1px;border-left:1px solid #9c2630;border-right:1px solid #611721;border-top:1px solid #a43840;border-bottom:2px solid #6c1e28;border-radius:1px;background:linear-gradient(113deg,#ff959323,transparent 24%,transparent 80%,#ff696a0a);pointer-events:none}
+.coin-v11 .reject-lens:after{content:'';position:absolute;left:3px;right:3px;top:2px;height:6px;border-top:1px solid #ffb7aa40;background:linear-gradient(#ffccba17,transparent);pointer-events:none}
+.coin-v11 .reject-legend{position:relative;z-index:2;padding-top:7px;text-align:center;color:#816044;text-shadow:0 1px #200608;font-family:Arial,Helvetica,sans-serif;line-height:1}
+.coin-v11 .reject-legend b{display:block;font-size:18px;font-weight:900;letter-spacing:-1.6px;white-space:nowrap;margin-left:-1px}
+.coin-v11 .reject-legend b span{font-size:14px;vertical-align:3px;margin-left:1px;letter-spacing:-1px}
+.coin-v11 .reject-legend small{display:block;margin:8px -1px 0;font-size:4.2px;line-height:1.45;font-weight:800;letter-spacing:.15px}
+.coin-v11 .illuminated .reject-lens{border-color:#d52d20;background:radial-gradient(ellipse at 54% 44%,#ff7732 0,#df3219 24%,#a80c12 62%,#6e0713 100%);box-shadow:0 0 0 2px #06090d,0 0 7px #f7282460,0 0 17px #f2221824,inset 1px 1px 1px #ffbe83,inset -2px -2px 2px #8a0810,1px 3px 1px #030609}
+.coin-v11 .illuminated .reject-lens:before{border-left-color:#ff9c52;border-right-color:#ff6e30;border-top-color:#ffd27a;border-bottom-color:#ff4c24;background:radial-gradient(ellipse at 57% 47%,#ffad3d45 0,transparent 55%),linear-gradient(113deg,#ffd9a72b,transparent 24%,transparent 80%,#ff696a0a)}
+.coin-v11 .illuminated .reject-lens:after{border-top-color:#ffe4a989;background:linear-gradient(#ffba6550,transparent)}
+.coin-v11 .illuminated .reject-legend{color:#ffe78b;text-shadow:0 0 2px #ff9e28,0 1px #92230d}
+.coin-v11 .illuminated:after{content:'';position:absolute;left:1px;top:-7px;width:67px;height:78px;z-index:-1;background:radial-gradient(ellipse,#ff321c23,transparent 72%);pointer-events:none}
+.coin-v11 .coin-return{position:absolute;left:1px;top:101px;width:52px;height:38px;margin:0;border:5px solid #333f48;border-top-color:#49555e;border-bottom-color:#222b32;border-radius:3px;background:linear-gradient(#020508 0 64%,#111a20 65% 84%,#060b0f 85%);box-shadow:0 0 0 2px #080e13,1px 2px 1px #080c10,inset 0 3px 5px #000}
+.coin-v11 .coin-return i{position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(#52616a,#25313a 40%,#111b23);border-top:1px solid #65727a}
+.coin-v11 .coin-lock{left:auto;right:7px;top:83px;bottom:auto;width:13px;height:13px;border:2px solid #69767e;background:linear-gradient(120deg,#d9e0dd,#7b898c 30%,#e5e7db 44%,#647078 66%,#bdc5bf);box-shadow:0 1px 2px #000}
+.coin-v11 .coin-lock:after{left:4px;top:2px;height:6px;width:1px;background:#111a1f}
+.coin-v11 .bolt{width:4px;height:4px;background:linear-gradient(120deg,#829097,#26343d 60%);box-shadow:0 1px #02080c}
+.cabinet-bottom .service-panel{top:235px;height:67px;left:128px;width:162px}
+
+/* Compact coin door, with an accessible coin-insertion easter egg. */
+.coin-door.coin-v11{transform:scale(.7);transform-origin:50% 0;top:36px}
+.coin-trigger{position:absolute;left:13px;top:-2px;width:43px;height:65px;border:0;border-radius:3px;padding:0;background:transparent;z-index:8;cursor:pointer}
+.coin-trigger:focus-visible{outline:2px solid #ffe5a0;outline-offset:4px}
+.coin-trigger:disabled{cursor:default}
+.coin-v11 .illuminated{transform-style:preserve-3d}
+.coin-quarter{position:absolute;display:block;left:-42px;top:15px;width:32px;height:32px;border-radius:50%;border:2px solid #c9ced0;box-shadow:inset 0 0 0 1px #68737b,inset 0 0 0 3px #c6cace,inset 0 0 0 4px #8b969d,1px 1px 0 #7c858a,2px 2px 0 #3e4a52,0 3px 5px #0008;background:linear-gradient(135deg,#e2e5e5,#929ca5 35%,#e6e5db 57%,#849198 82%);color:#737e85;opacity:0;pointer-events:none;z-index:9;transform:translate3d(-10px,-5px,48px) rotateY(-20deg);text-shadow:0 1px #e6e8e4;font-family:Georgia,serif}
+.coin-quarter b{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:bold;letter-spacing:-1px}
+.inserting .coin-quarter{animation:quarter-into-slot 1s ease-in-out both}
+.coin-v11 .inserting .reject-lens{animation:coin-lamp-response 1s ease-in-out both}
+@keyframes quarter-into-slot{0%{opacity:0;transform:translate3d(-10px,-5px,48px) rotateY(-20deg)}12%{opacity:1}55%{opacity:1;transform:translate3d(20px,0,14px) rotateY(-65deg)}80%{opacity:1;transform:translate3d(32px,0,0) rotateY(-86deg) scale(.9)}93%,100%{opacity:0;transform:translate3d(32px,0,-12px) rotateY(-89deg) scale(.8)}}
+@keyframes coin-lamp-response{0%,65%,100%{filter:brightness(1)}76%{filter:brightness(1.5)}88%{filter:brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){.inserting .coin-quarter{animation:none!important;opacity:0}.coin-v11 .inserting .reject-lens{animation:none!important;filter:brightness(1.18)}}

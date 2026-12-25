@@ -42,6 +42,7 @@ Then open `http://localhost:8000` and click through:
 | Intro | `http://localhost:8000/` |
 | Work | `http://localhost:8000/work/` |
 | Résumé | `http://localhost:8000/resume` |
+| Shaolin Snacker | `http://localhost:8000/shaolin-snacks/` |
 | Press Start case study | `http://localhost:8000/work/press-start/` |
 | Hal's Big Dig case study | `http://localhost:8000/work/hals-big-dig/` |
 
@@ -52,6 +53,20 @@ Press **Ctrl+C** in the terminal window to stop the server.
 ## Deployment
 
 Hosted on **GitHub Pages** from the `main` branch of the `matteszk.github.io` repository. Pushing to `main` deploys automatically.
+
+Shaolin Snacker deploys with the rest of the site at `https://matthewszklarz.com/shaolin-snacks/`. Preview changes locally before merging them into `main`. No separate host or build command is required.
+
+## Shaolin Snacker
+
+The arcade is a self-contained page in **shaolin-snacks/**. Its styles and keyboard controls load only on that page. The portfolio's About section links to it, and its snack boxes link back to `/work/`, `/resume`, and LinkedIn.
+
+Click the cabinet or **INSERT COIN(S)** to enter; the illuminated coin insert plays the quarter animation. **A/D** move, **W** jumps, **S** ducks in place, **J** punches, and **K** kicks. Kick low snacks, punch middle snacks, and jump-punch high snacks. **Escape** returns to the cabinet. After game over, **J** or **Enter** restarts. The best score stays in that browser's local storage.
+
+The game includes the current cabinet, original hero sprite atlas and animated stockroom. It does not require the ChatGPT Sites service or a sign-in. Google Fonts supplies Press Start 2P, with a monospace fallback. This version is silent; the optional Toasty portrait is not configured. Old cabinet drafts and the earlier reference sprite sheet are not included.
+
+Before deploying, check the cabinet and coin entry, movement and attacks, game-over/restart, Escape, and the three snack-box links. Also check `/work/` and `/resume` from the same local server. Game artwork credits are in **shaolin-snacks/ART-CREDITS.txt**.
+
+## Custom domain
 
 To use a custom domain:
 1. Add a `CNAME` file at the repo root containing the domain, for example `matthewszklarz.com`.
@@ -66,6 +81,7 @@ To use a custom domain:
 - **intro/ridge.webp** and **intro/title.webp** provide the static fallback.
 - **intro/moon-over-bran.mp3** is the optional score.
 - **work/** holds the portfolio and case studies. The Press Start case study documents the earlier intro.
+- **shaolin-snacks/** holds the standalone Shaolin Snacker arcade, game code and production artwork.
 - **resume/index.html** sends the shareable `/resume` address directly to **resume.pdf**. When replacing the PDF, also update **work/Matthew-Szklarz-Resume.pdf** so existing shared links keep serving the same résumé.
 - **preview.command** serves the checkout for local testing.
 - **CNAME** sets the custom domain.
