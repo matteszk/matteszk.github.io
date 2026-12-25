@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111111">
+<title>Shaolin Snacker — Matthew Szklarz</title>
+<meta name="description" content="Shaolin Snacker: a snack-fighting arcade game by Matthew Szklarz.">
+<link rel="canonical" href="https://matthewszklarz.com/shaolin-snacker/">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shaolin Snacker — Matthew Szklarz">
+<meta property="og:description" content="A snack-fighting arcade game by Matthew Szklarz.">
+<meta property="og:url" content="https://matthewszklarz.com/shaolin-snacker/">
+<meta property="og:image" content="https://matthewszklarz.com/shaolin-snacker/marquee-illustrated-v13.png">
+<meta property="og:image:alt" content="Shaolin Snacker arcade marquee">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cabinet-v9.css">
+<link rel="stylesheet" href="experience-v9.css">
+<link rel="stylesheet" href="coin-v11.css">
+<link rel="stylesheet" href="props-world.css">
+<link rel="stylesheet" href="controls-v14.css">
+</head><body><main id="arcade" tabindex="-1"><div class="floor-shadow"></div><div class="machine-space" id="machineSpace"><div class="camera" id="camera"><div class="cabinet" id="cabinet">
+<div class="cabinet-side side-left"><img src="side-midnight-stockroom-v14.png" alt="Painted martial artist in a midnight snack stockroom"></div><div class="cabinet-side side-right"></div><div class="cabinet-side side-inner-left"></div><div class="cabinet-side side-inner-right"></div><div class="cabinet-edge edge-left"></div><div class="cabinet-edge edge-right"></div><div class="roof"></div><div class="rear"></div>
+<div class="marquee-shell"><div class="marquee"><img src="marquee-illustrated-v13.png" alt="Shaolin Snacker"></div><i class="screw s1"></i><i class="screw s2"></i></div><div class="marquee-underside"><div class="speaker"></div></div>
+<div class="monitor-housing"><div class="bezel-art"><div class="key-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="bezel"><div class="screen" id="screen"><div class="screen-glow"></div><div class="scanlines"></div><div class="attract" id="attract"><img class="attract-logo" src="title-logo-v13.png" alt="Shaolin Snacker"><button class="start" id="start">INSERT COIN(S)</button></div><div class="ready" id="ready" hidden><canvas id="gameCanvas" width="384" height="288" aria-label="Shaolin Snacker. A and D move, W jumps, S ducks, J punches, K kicks."></canvas><div class="toasty-pop" id="toasty" hidden aria-hidden="true"><img id="toastyPortrait" alt="Matthew"><strong>TOASTY!</strong></div></div></div></div></div></div>
+<div class="control-deck"><div class="deck-design"></div><img class="deck-print" src="deck-labels.svg" alt="" aria-hidden="true"><div class="key-frame deck-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="joystick-zone"><div class="stick-base"><div class="stick-pivot" id="pivot"><div class="stick-shaft" id="shaft"></div><div class="stick-ball" id="ball"></div></div></div></div><div class="action-zone"><div class="action"><button class="arcade-button coral" data-input="j" aria-label="Punch, J key"><span></span></button></div><div class="action second"><button class="arcade-button aqua" data-input="k" aria-label="Kick, K key"><span></span></button></div></div></div><div class="deck-lip"></div>
+<div class="cabinet-bottom"><div class="kick-art"></div><div class="coin-door coin-v11" aria-label="Two coin mechanisms; left insert illuminated">
+  <i class="bolt b1" aria-hidden="true"></i><i class="bolt b2" aria-hidden="true"></i><i class="bolt b3" aria-hidden="true"></i><i class="bolt b4" aria-hidden="true"></i>
+  <div class="coin-mechanism illuminated">
+    <button class="coin-trigger" id="coinInsert" type="button" aria-label="Insert a quarter to start Shaolin Snacker"></button>
+    <span class="coin-quarter" aria-hidden="true"><b>25¢</b></span>
+    <div class="coin-entry"><i></i></div>
+    <div class="reject-lens"><div class="reject-legend"><b>25<span>¢</span></b><small>INSERT COIN<br>TO PLAY</small></div></div>
+    <div class="coin-return"><i></i></div>
+  </div>
+  <div class="coin-mechanism unlit" aria-hidden="true">
+    <div class="coin-entry"><i></i></div>
+    <div class="reject-lens"><div class="reject-legend"><b>25<span>¢</span></b><small>INSERT COIN<br>TO PLAY</small></div></div>
+    <div class="coin-return"><i></i></div>
+  </div>
+  <div class="coin-lock" aria-hidden="true"></div>
+</div>
+<div class="service-panel"><i></i></div></div><div class="plinth"></div>
+</div><nav class="world-props" aria-label="More about Matthew Szklarz">
+  <a class="world-crate world-linkedin" href="https://www.linkedin.com/in/matthew-szklarz/" target="_blank" rel="noopener noreferrer" aria-label="Visit Matthew on LinkedIn">
+    <span class="crate-label">Visit Matthew on LinkedIn</span>
+    <span class="crate-face crate-front" aria-hidden="true"><img src="link-boxes.png" alt=""></span>
+    <span class="crate-face crate-side crate-left" aria-hidden="true"></span>
+    <span class="crate-face crate-top" aria-hidden="true"></span>
+    <span class="crate-face crate-bottom" aria-hidden="true"></span>
+    <span class="crate-face crate-back" aria-hidden="true"></span>
+  </a>
+  <a class="world-crate world-resume" href="/resume" target="_blank" rel="noopener noreferrer" aria-label="Read Matthew’s résumé">
+    <span class="crate-label">Read Matthew’s résumé</span>
+    <span class="crate-face crate-front" aria-hidden="true"><img src="link-boxes.png" alt=""></span>
+    <span class="crate-face crate-side crate-left" aria-hidden="true"></span>
+    <span class="crate-face crate-top" aria-hidden="true"></span>
+    <span class="crate-face crate-bottom" aria-hidden="true"></span>
+    <span class="crate-face crate-back" aria-hidden="true"></span>
+  </a>
+  <a class="world-crate world-portfolio" href="/work/" target="_blank" rel="noopener noreferrer" aria-label="Visit Matthew’s portfolio">
+    <span class="crate-label">Visit Matthew’s portfolio</span>
+    <span class="crate-face crate-front" aria-hidden="true"><img src="link-boxes.png" alt=""></span>
+    <span class="crate-face crate-side crate-left" aria-hidden="true"></span>
+    <span class="crate-face crate-top" aria-hidden="true"></span>
+    <span class="crate-face crate-bottom" aria-hidden="true"></span>
+    <span class="crate-face crate-back" aria-hidden="true"></span>
+  </a>
+</nav>
+</div></div><button class="exit" id="exit" hidden>ESC · BACK</button><p class="sr-only" id="gameStatus" aria-live="polite"></p></main><script src="hero-sprites.js"></script><script src="game.js"></script><script src="app.js"></script><script src="props-hit.js"></script></body></html>
