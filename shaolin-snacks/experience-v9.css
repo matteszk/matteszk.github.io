@@ -1,0 +1,26 @@
+/* Screen content and room props. */
+.attract{position:absolute;inset:0;padding:27px 8px 8px;display:flex;align-items:center;flex-direction:column;justify-content:center;background:radial-gradient(ellipse,#24272a,#070b0e 75%)}
+.attract-logo{display:block;width:97%;height:auto;margin:0 0 7px;mix-blend-mode:screen}
+.attract .start{font-size:9px;margin:6px auto 9px;padding:8px}
+.how-to{display:grid;gap:7px;font-family:'Press Start 2P',monospace;font-size:5px;line-height:1.5;color:#c8bba0;text-align:center;margin:0 0 12px}
+.ready{position:absolute;inset:0;padding:0;display:grid;place-items:center;background:#07080d}
+#gameCanvas{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.playing .scanlines{opacity:.28}.playing .screen:after{box-shadow:inset 0 0 10px #0006;background:linear-gradient(120deg,#fff04,transparent 25%)}
+.supply-stack{position:absolute;bottom:calc(50% - 500px * var(--machine-scale));left:calc(50% - 455px * var(--machine-scale));width:calc(235px * var(--machine-scale));z-index:8;filter:drop-shadow(8px 12px 7px #0009);transition:opacity .35s,transform .6s}
+.supply-stack img{width:100%;display:block;pointer-events:none}.supply-link{position:absolute;display:block;border:2px solid transparent;border-radius:5px}
+.supply-link:hover,.supply-link:focus-visible{background:#ffd77818;border-color:#f5d989;box-shadow:0 0 14px #ffd77a55;outline:none}
+.supply-link span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.portfolio-link{left:17%;right:13%;top:2%;height:26%}.resume-link{left:9%;right:8%;top:29%;height:25%}.linkedin-link{left:2%;right:2%;top:55%;height:43%}
+.playing .supply-stack{opacity:0;pointer-events:none;visibility:hidden;transform:translateX(-50px)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.joystick-zone{touch-action:none;cursor:grab}.joystick-zone:active{cursor:grabbing}
+@media(max-width:650px){.supply-stack{width:calc(205px * var(--machine-scale));left:calc(50% - 410px * var(--machine-scale))}.playing .camera{transform:rotateY(0) scale(1.8) translateY(75px)}}
+
+.toasty-pop{position:absolute;right:-2px;bottom:0;width:40%;height:62%;z-index:9;pointer-events:none;transform:translate(110%,10%);transform-origin:right bottom}
+.toasty-pop img{position:absolute;right:0;bottom:-2px;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(-2px 0 0 #132133);image-rendering:auto}
+.toasty-pop strong{position:absolute;bottom:12%;left:-17%;font:bold italic 19px Impact,Arial,sans-serif;color:#ffdf32;-webkit-text-stroke:1px #80152b;text-shadow:2px 2px #4b1021;transform:rotate(-10deg)}
+.toasty-pop.show{animation:toasty-in-out 1.85s cubic-bezier(.19,.8,.3,1) both}
+@keyframes toasty-in-out{0%,100%{transform:translate(110%,10%)}18%,76%{transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){.toasty-pop.show{transform:none;animation:none}}
+/* The printed marquee art fills the full illuminated plastic panel. */
+.marquee img{object-fit:fill}

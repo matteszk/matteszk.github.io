@@ -1,0 +1,42 @@
+/* Cabinet construction: paired 16px sidewalls, deeper body and molded edges. */
+.cabinet-side{width:400px;border:10px solid #14191c;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 64%,0 58%,13.75% 50%,16.25% 19%,0 12%);box-shadow:inset 4px 0 5px #78808233,inset -4px 0 7px #000b;background:#0b0e11}
+.side-left{left:-8px}.side-left img{object-fit:contain;object-position:center;background:#05070a;filter:brightness(1.08);box-shadow:inset 0 0 12px #000}
+.side-right{right:-408px;background:linear-gradient(90deg,#161b20,#080c10 28%,#11171b)}
+.side-inner-left{left:8px;transform:translateZ(38px) rotateY(90deg);background:#10151a;border-color:#171d22}
+.side-inner-right{right:-392px;transform:translateZ(38px) rotateY(90deg);background:linear-gradient(90deg,#2b3237,#10161c 35%,#090c10);border-color:#20262b}
+.roof{height:400px;border:8px solid #161c21;background:linear-gradient(110deg,#30383c,#141b20 35%,#0b1014);box-shadow:inset 0 4px 12px #0009}
+.rear{transform:translateZ(-362px)}
+.cabinet-edge{position:absolute;top:-8px;width:16px;height:1000px;transform:translateZ(39px);pointer-events:none;background:linear-gradient(90deg,#11161a,#343c40 30%,#1c2429 55%,#080d11);clip-path:polygon(0 0,100% 0,100% 13%,0 13%,0 64%,100% 64%,100% 100%,0 100%)}
+.edge-left{left:-8px}.edge-right{right:-8px}
+.marquee-shell{border-left-width:12px;border-right-width:12px;border-top-width:13px;border-bottom-width:12px;background:#11171b;box-shadow:0 -3px 0 #3c4549,0 4px 0 #06090b,0 9px 12px #0008,inset 0 0 0 2px #080c10}
+.marquee{box-shadow:inset 0 0 15px #0009,0 0 12px #ffc83415}
+.marquee-underside{box-shadow:inset 0 5px 11px #000c;border-width:5px;background:linear-gradient(#0b1014,#20272c)}
+.monitor-housing{border-left-width:12px;border-right-width:12px;border-left-color:#242c31;border-right-color:#10161b;box-shadow:-5px 0 0 #090d11,5px 0 0 #080c10,0 -10px 12px #000c,inset 0 0 0 2px #090d12;background:#0b1117}
+.bezel-art{background:linear-gradient(120deg,#151d23,#0a1017 70%);padding:29px 22px 22px;border:0;box-shadow:inset 0 2px 4px #0009}
+.bezel{background:linear-gradient(145deg,#1a242b,#080c11 45%);padding:12px;box-shadow:0 0 0 2px #101820,0 0 0 4px #273238,0 0 0 6px #080c11,inset 3px 3px 8px #000b}
+.control-deck{border:7px solid #171e24;border-top-color:#26333c;border-bottom:5px solid #12191e;background:linear-gradient(140deg,#182b37,#101d29 70%);box-shadow:inset 0 0 0 1px #58636a,0 3px 0 #080d11}
+.deck-lip{height:37px;top:623px;border:0;border-radius:0 0 5px 5px;background:linear-gradient(#67747c 0,#26343d 5%,#18242d 15%,#10191f 74%,#080e12 90%,#303a41 96%,#0b1115);box-shadow:0 5px 0 #070b0f,0 8px 8px #0009}
+.cabinet-bottom{border-left-width:12px;border-right-width:12px;border-left-color:#222a2f;border-right-color:#10171c;box-shadow:inset 7px 0 15px #000b,inset -4px 0 8px #000b;background:linear-gradient(105deg,#182026,#0b1117 60%,#080d13)}
+.service-panel{border-width:3px;border-color:#080e13;box-shadow:inset 0 0 0 1px #212d35,1px 1px #354047}
+.plinth{height:23px;top:987px;background:linear-gradient(#222d34,#0b1115 30%,#05090c);border:0;box-shadow:0 7px 9px #000b}
+/* Four mirrored key-fret corners: a continuous angular border, no letter-like icons. */
+.key-frame{inset:7px;border:0;background:linear-gradient(#ab8d45,#ab8d45) center top/calc(100% - 56px) 2px no-repeat,linear-gradient(#ab8d45,#ab8d45) center bottom/calc(100% - 56px) 2px no-repeat,linear-gradient(#ab8d45,#ab8d45) left center/2px calc(100% - 56px) no-repeat,linear-gradient(#ab8d45,#ab8d45) right center/2px calc(100% - 56px) no-repeat}
+.key-frame i{width:30px;height:30px;left:0;top:0;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M1 30V1H30M7 25V7H24V20H13V13H18' fill='none' stroke='%23ab8d45' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.key-frame i:before,.key-frame i:after{display:none}
+.key-frame i:nth-child(2){right:0;left:auto;transform:scaleX(-1)}
+.key-frame i:nth-child(3){top:auto;bottom:0;transform:scaleY(-1)}
+.key-frame i:nth-child(4){right:0;left:auto;top:auto;bottom:0;transform:scale(-1)}
+.deck-frame{inset:6px;background-size:calc(100% - 40px) 1.5px,calc(100% - 40px) 1.5px,1.5px calc(100% - 40px),1.5px calc(100% - 40px)}
+.deck-frame i{width:21px;height:21px}.deck-design{background:none}
+/* A tighter single-player control cluster. */
+.joystick-zone{left:109px}.action-zone{left:220px;top:30px;gap:15px}.action.second{margin-top:-10px}
+.arcade-button,.arcade-button.aqua{box-shadow:0 1px 0 var(--edge),0 2px 0 var(--edge),0 3px 0 var(--edge),0 4px 0 #232524,1px 6px 3px #0009,0 0 0 1px #080b0d}
+/* Clear red reject plastic: internal hot spot, dark printed legend and luminous edges. */
+.coin-door{background:linear-gradient(125deg,#384045 0,#1a2227 12%,#11181d 52%,#253035 75%,#11181d);border:5px solid #080d11;box-shadow:0 0 0 1px #586368,inset 1px 1px #5d686b,inset -1px -2px #03070a,2px 5px 6px #0009}
+.coin-slot{width:40px;height:54px;border:4px solid #090d10;border-radius:4px;background:radial-gradient(ellipse at 65% 42%,#fff1a5 0%,#ffbd5a 7%,#ff5b29 20%,#ef2015 45%,#aa050b 73%,#4f0310 100%);box-shadow:0 0 0 1px #687174,0 0 9px #fb271a77,0 0 20px #e817172b,inset 2px 1px 1px #ff967b,inset -2px -2px 2px #65010b;isolation:isolate}
+.coin-slot:before{inset:2px;border-radius:1px;background:repeating-linear-gradient(90deg,#fff0 0 2px,#ffb7991c 2px 3px);box-shadow:inset 2px 0 1px #ff4d3c,inset -2px 0 1px #ff543a,inset 0 -2px 2px #ff8759;z-index:-1}
+.coin-slot:after{inset:1px 2px auto;height:8px;border-radius:2px 2px 30% 30%;background:linear-gradient(#ffdfd080,#ffb99410);box-shadow:0 17px 6px -6px #ffb07866}
+.coin-slot i{width:4px;height:25px;margin:3px auto 2px;background:#17040b;border-left:1px solid #6e0610;border-right:1px solid #ff9b65;box-shadow:inset 1px 0 #020105,0 0 2px #5f0310}
+.coin-slot b{font-size:9px;color:#430408;text-shadow:0 0 1px #ffb660;font-weight:900}
+.coin-unit:before{left:8px;top:-3px;width:94px;height:100px;background:radial-gradient(ellipse at 50% 35%,#ec201c35,transparent 70%);filter:blur(3px)}
+.coin-return{border-color:#303d44;box-shadow:inset 0 -4px #253038,0 1px #626e74,inset 0 3px 4px #000}
